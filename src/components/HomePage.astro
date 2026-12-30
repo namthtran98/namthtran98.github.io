@@ -47,138 +47,131 @@ const handle = (url: string) => url.split('/').filter(Boolean).at(-1);
   description={profile.intro[lang]}
   alternates={{ vi: homePath('vi'), en: homePath('en') }}
 >
-  <div class="home">
-    <section id="about">
-      <p class="whoami"><b>nam@danang:~$</b> whoami</p>
-      <h1>{profile.name[lang]}</h1>
-      <p>{profile.intro[lang]}</p>
-      <p class="muted">{profile.location[lang]}</p>
-    </section>
+  <section id="about">
+    <p class="whoami"><b>nam@danang:~$</b> whoami</p>
+    <h1>{profile.name[lang]}</h1>
+    <p>{profile.intro[lang]}</p>
+    <p class="muted">{profile.location[lang]}</p>
+  </section>
 
-    <section id="experience">
-      <CommandHeading command="experience" />
-      <div class="rows">
-        {
-          profile.jobs.map((job) => (
-            <div class="job">
-              <span class="muted">{job.period[lang]}</span>
-              <div>
-                <strong>{job.company}</strong>
-                <br />
-                <span class="muted">{job.role}</span>
-                <ul>
-                  {job.highlights.map((highlight) => (
-                    <li>{highlight[lang]}</li>
-                  ))}
-                </ul>
-              </div>
+  <section id="experience">
+    <CommandHeading command="experience" />
+    <div class="rows">
+      {
+        profile.jobs.map((job) => (
+          <div class="job">
+            <span class="muted">{job.period[lang]}</span>
+            <div>
+              <strong>{job.company}</strong>
+              <br />
+              <span class="muted">{job.role}</span>
+              <ul>
+                {job.highlights.map((highlight) => (
+                  <li>{highlight[lang]}</li>
+                ))}
+              </ul>
             </div>
-          ))
-        }
-        <div class="job">
-          <span class="muted">{profile.education.period}</span>
-          <div>
-            <strong>{profile.education.school[lang]}</strong>
-            <br />
-            <span class="muted">{profile.education.degree[lang]}</span>
           </div>
+        ))
+      }
+      <div class="job">
+        <span class="muted">{profile.education.period}</span>
+        <div>
+          <strong>{profile.education.school[lang]}</strong>
+          <br />
+          <span class="muted">{profile.education.degree[lang]}</span>
         </div>
-        <div class="job">
-          <span class="muted">{t.certificates}</span>
-          <div>{profile.certificates.join(', ')}</div>
-        </div>
       </div>
-    </section>
+      <div class="job">
+        <span class="muted">{t.certificates}</span>
+        <div>{profile.certificates.join(', ')}</div>
+      </div>
+    </div>
+  </section>
 
-    <section id="labs">
-      <CommandHeading command="labs --list" />
-      <div class="rows">
-        {
-          labs.map((lab) => (
-            <a class="row" href={labPath(lab.id)}>
-              <span class="muted">{lab.id}</span>
-              <span class="what">
-                <strong>{lab.data.title[lang]}</strong>
-                <small>{lab.data.summary[lang]}</small>
+  <section id="labs">
+    <CommandHeading command="labs --list" />
+    <div class="rows">
+      {
+        labs.map((lab) => (
+          <a class="row" href={labPath(lab.id)}>
+            <span class="muted">{lab.id}</span>
+            <span class="what">
+              <strong>{lab.data.title[lang]}</strong>
+              <small>{lab.data.summary[lang]}</small>
+            </span>
+            <StatusLabel status={lab.data.status} lang={lang} />
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="blog">
+    <CommandHeading command="blog --todo" />
+    <p class="muted">{t.blog}</p>
+    <div class="rows">
+      {
+        posts.map((post) =>
+          post.data.status === 'published' ? (
+            <div class="post">
+              <span class="muted" aria-hidden="true">
+                [x]
               </span>
-              <StatusLabel status={lab.data.status} lang={lang} />
-            </a>
-          ))
-        }
-      </div>
-    </section>
-
-    <section id="blog">
-      <CommandHeading command="blog --todo" />
-      <p class="muted">{t.blog}</p>
-      <div class="rows">
-        {
-          posts.map((post) =>
-            post.data.status === 'published' ? (
-              <div class="post">
-                <span class="muted" aria-hidden="true">
-                  [x]
-                </span>
-                <a href={postPath(post.id)} hreflang="vi">
-                  {post.data.title[lang]}
-                </a>
-                <time class="muted" datetime={post.data.publishedAt!.toISOString().slice(0, 10)}>
-                  {formatDate(post.data.publishedAt!)}
-                </time>
-              </div>
-            ) : (
-              <div class="post">
-                <span class="muted" aria-hidden="true">
-                  [ ]
-                </span>
-                <span>{post.data.title[lang]}</span>
-                <StatusLabel status="todo" lang={lang} />
-              </div>
-            ),
-          )
-        }
-      </div>
-    </section>
-
-    <section id="roadmap">
-      <CommandHeading command="roadmap" />
-      <p class="muted">{t.roadmap}</p>
-      <div class="rows">
-        {
-          roadmap.map((module) => (
-            <div class="row">
-              <span class="muted">{module.sessions}</span>
-              <span class="what">
-                <strong>{module.title[lang]}</strong>
-                <small>{module.summary[lang]}</small>
-              </span>
-              <StatusLabel status={module.status} lang={lang} />
+              <a href={postPath(post.id)} hreflang="vi">
+                {post.data.title[lang]}
+              </a>
+              <time class="muted" datetime={post.data.publishedAt!.toISOString().slice(0, 10)}>
+                {formatDate(post.data.publishedAt!)}
+              </time>
             </div>
-          ))
-        }
-      </div>
-    </section>
+          ) : (
+            <div class="post">
+              <span class="muted" aria-hidden="true">
+                [ ]
+              </span>
+              <span>{post.data.title[lang]}</span>
+              <StatusLabel status="todo" lang={lang} />
+            </div>
+          ),
+        )
+      }
+    </div>
+  </section>
 
-    <section id="contact">
-      <CommandHeading command="contact" />
-      <dl>
-        <dt>Email</dt>
-        <dd><a href={`mailto:${email}`}>{email}</a></dd>
-        <dt>LinkedIn</dt>
-        <dd><a href={linkedin} target="_blank" rel="noopener">{handle(linkedin)}</a></dd>
-        <dt>GitHub</dt>
-        <dd><a href={github} target="_blank" rel="noopener">{handle(github)}</a></dd>
-      </dl>
-    </section>
-  </div>
+  <section id="roadmap">
+    <CommandHeading command="roadmap" />
+    <p class="muted">{t.roadmap}</p>
+    <div class="rows">
+      {
+        roadmap.map((module) => (
+          <div class="row">
+            <span class="muted">{module.sessions}</span>
+            <span class="what">
+              <strong>{module.title[lang]}</strong>
+              <small>{module.summary[lang]}</small>
+            </span>
+            <StatusLabel status={module.status} lang={lang} />
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="contact">
+    <CommandHeading command="contact" />
+    <dl>
+      <dt>Email</dt>
+      <dd><a href={`mailto:${email}`}>{email}</a></dd>
+      <dt>LinkedIn</dt>
+      <dd><a href={linkedin} target="_blank" rel="noopener">{handle(linkedin)}</a></dd>
+      <dt>GitHub</dt>
+      <dd><a href={github} target="_blank" rel="noopener">{handle(github)}</a></dd>
+    </dl>
+  </section>
 </Base>
 
 <style>
-  /* Cộng với padding của main để thanh lệnh cố định không che nội dung cuối trang. */
-  .home {
-    padding-bottom: 148px;
-  }
-
   section {
     margin-bottom: 52px;
   }
