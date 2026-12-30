@@ -1,9 +1,129 @@
 ---
-// Thanh nhập lệnh: để trống, Task 5 làm.
 import type { Lang, Section } from '../i18n';
+import { getLabs, getPublishedPosts } from '../lib/content';
+import { cvHref } from '../lib/cv';
+import { labPath, postPath } from '../lib/paths';
 
 interface Props {
   lang: Lang;
   section?: Section;
 }
+
+const { lang, section } = Astro.props;
+
+const targets = [
+  ...(await getLabs()).map((lab) => [lab.id, labPath(lab.id)]),
+  ...(await getPublishedPosts()).map((post) => [post.id, postPath(post.id)]),
+];
 ---
+
+<div class="dock" data-section={section} data-cv={cvHref} data-targets={JSON.stringify(targets)} hidden>
+  <output for="prompt-input" aria-live="polite"></output>
+  <form>
+    <label for="prompt-input">
+      <span aria-hidden="true"><span class="host">nam@danang:</span>~$</span>
+      <span class="name" lang={lang}></span>
+    </label>
+    <input
+      id="prompt-input"
+      type="text"
+      placeholder="help"
+      autocomplete="off"
+      autocapitalize="off"
+      autocorrect="off"
+      spellcheck="false"
+      enterkeyhint="go"
+    />
+  </form>
+</div>
+
+<script>
+  import '../scripts/prompt';
+</script>
+
+<style>
+  /* --dock-height chỉ có khi script chạy, nên không có JavaScript thì không chừa chỗ. */
+  :global(html) {
+    scroll-padding-bottom: var(--dock-height, 0px);
+  }
+
+  :global(body) {
+    padding-bottom: var(--dock-height, 0px);
+  }
+
+  .dock {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 2;
+    background: var(--raise);
+    border-top: 1px solid var(--line);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  form,
+  output {
+    max-width: 1080px;
+    margin: auto;
+    padding: 0 24px;
+  }
+
+  form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+  }
+
+  label {
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 4px;
+    background: none;
+    border: 0;
+    color: var(--text);
+    font: inherit;
+    caret-color: var(--accent);
+  }
+
+  input::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+
+  output {
+    display: block;
+    max-height: 40vh;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    font-size: 15px;
+  }
+
+  output:not(:empty) {
+    padding-top: 12px;
+  }
+
+  @media (max-width: 680px) {
+    form,
+    output {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    .host {
+      display: none;
+    }
+  }
+</style>
