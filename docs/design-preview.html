@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trần Thanh Nam | IT Helpdesk, System Admin</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#070b08;--raise:#0f1711;--line:#2a4331;--text:#c2d3c5;--muted:#86a28c;--accent:#58b874;--now:#cdc873;--done:#58b874;color-scheme:dark}
+::selection{background:#58b874;color:#031006}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;scroll-padding-bottom:150px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.65 'JetBrains Mono',Consolas,Menlo,monospace}
+html[lang=vi] .en,html[lang=en] .vi{display:none}
+a{color:var(--accent);text-underline-offset:4px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{max-width:1080px;margin:auto;padding:12px 24px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+nav button{background:none;border:1px solid transparent;border-radius:5px;padding:7px 12px;font-size:15px}
+nav button:hover{border-color:var(--line);background:var(--raise)}
+nav .lang{margin-left:auto;border-color:var(--line)}
+nav .cv{background:var(--accent);color:#031006;font-weight:700}
+nav .cv:hover{background:#79cc91}
+main{max-width:1080px;margin:auto;padding:36px 24px 200px}
+section{margin-bottom:52px}
+.cmd{margin:0 0 10px;font-size:16px;font-weight:400}
+.cmd b{color:var(--accent);font-weight:400}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.15;letter-spacing:-.02em;margin:6px 0 14px;color:var(--accent)}
+h2{font-size:16px;margin:0}
+h3{font-size:17px;margin:28px 0 6px}
+p{margin:0 0 14px;max-width:70ch;text-wrap:pretty}
+.m{color:var(--muted)}
+.row{display:grid;grid-template-columns:96px 1fr 130px;gap:16px;padding:13px 12px;border:0;border-top:1px solid var(--line);width:100%;text-align:left;background:none;align-items:baseline}
+.rows{border-bottom:1px solid var(--line)}
+button.row:hover{background:var(--raise)}
+button.row strong{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px}
+.row small{display:block;color:var(--muted);font-size:14.5px;line-height:1.55}
+.todo{display:flex;gap:16px;padding:10px 12px;border-top:1px solid var(--line)}
+.todo .st{margin-left:auto}
+.st{font-size:15px}
+.now{color:var(--now)}.next{color:var(--muted)}.done{color:var(--done)}
+.job{display:grid;grid-template-columns:190px 1fr;gap:16px;padding:16px 12px;border-top:1px solid var(--line)}
+.job ul{margin:8px 0 0;padding-left:20px;max-width:66ch}
+.job li{margin-bottom:6px}
+.contact{display:grid;grid-template-columns:110px 1fr;gap:8px 16px;margin:0}
+.contact dd{margin:0;overflow-wrap:anywhere}
+.contact dt{color:var(--muted)}
+#lab{display:none}
+body.reading #home{display:none}body.reading #lab{display:block}
+.back{background:none;border:1px solid var(--line);border-radius:5px;padding:7px 14px;margin-bottom:28px}
+.back:hover{background:var(--raise)}
+.empty{border:1px dashed var(--line);border-radius:6px;padding:20px;color:var(--muted);max-width:70ch}
+#lab h1{font-size:clamp(26px,4vw,36px)}
+.dock{position:fixed;bottom:0;left:0;right:0;background:var(--raise);border-top:1px solid var(--line)}
+.dock form,.dock output{max-width:1080px;margin:auto;padding:0 24px}
+.dock form{display:flex;gap:12px;align-items:center;min-height:56px}
+.dock label{color:var(--accent);white-space:nowrap}
+.dock input{flex:1;min-width:0;background:none;border:0;color:var(--text);font:inherit;padding:10px 4px;caret-color:var(--accent)}
+.dock input::placeholder{color:var(--muted);opacity:1}
+.dock output{display:block;white-space:pre-wrap;font-size:15px}
+.dock output:not(:empty){padding-top:12px}
+@media(max-width:680px){nav{padding:10px 16px;gap:4px}nav button{padding:7px 9px;font-size:14px}main{padding:26px 16px 200px}.row{grid-template-columns:1fr auto;gap:4px 12px;padding:14px 4px}.row>:nth-child(2){grid-column:1/-1;grid-row:2}.job{grid-template-columns:1fr;gap:4px;padding:14px 4px}.contact{grid-template-columns:1fr;gap:0}.contact dd{margin-bottom:10px}.dock form,.dock output{padding-left:16px;padding-right:16px}.host{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Menu">
+<button data-go="about">about</button><button data-go="experience">experience</button><button data-go="labs">labs</button><button data-go="blog">blog</button><button data-go="roadmap">roadmap</button><button data-go="contact">contact</button>
+<button class="lang" id="lang" aria-label="Switch to English">EN</button>
+<button class="cv" id="cv"><span class="vi">Tải CV</span><span class="en">Get CV</span></button>
+</nav></header>
+
+<main>
+<div id="home">
+<section id="about">
+<p class="cmd"><b>nam@danang:~$</b> whoami</p>
+<h1><span class="vi">Trần Thanh Nam</span><span class="en">Nam Tran</span></h1>
+<p><span class="vi">Tôi có hơn 3 năm kiểm thử phần mềm và đang chuyển hướng sang hỗ trợ, vận hành hạ tầng IT. Việc quen thuộc nhất của tôi là tìm nguyên nhân lỗi và viết lại rõ ràng để người khác xử lý được.</span><span class="en">I have more than 3 years in software testing and I am moving into IT support and infrastructure operations. What I do best is find the cause of a fault and write it up so others can act on it.</span></p>
+<p class="m"><span class="vi">Đà Nẵng, làm việc tại chỗ hoặc từ xa. Đang học Quản trị vận hành hệ thống tại Á Âu.</span><span class="en">Da Nang, on site or remote. Currently studying System Administration at A Au.</span></p>
+</section>
+
+<section id="experience">
+<h2 class="cmd"><b>nam@danang:~$</b> experience</h2>
+<div class="rows">
+<div class="job"><span class="m"><span class="vi">05/2024 – nay</span><span class="en">05/2024 – now</span></span><div><strong>Everfit Technology</strong><br><span class="m">Middle QA Automation</span>
+<ul class="vi"><li>Phân tích nguyên nhân gốc của lỗi và phối hợp với lập trình viên để xử lý.</li><li>Tự động hóa 80% test case thủ công bằng Cypress.</li><li>Hướng dẫn kỹ sư QA mới và duyệt mã kiểm thử.</li></ul>
+<ul class="en"><li>Traced root causes and worked with developers to resolve them.</li><li>Automated 80% of manual test cases with Cypress.</li><li>Mentored junior QA engineers and reviewed test code.</li></ul></div></div>
+<div class="job"><span class="m">09/2021 – 08/2023</span><div><strong>FPT Software</strong><br><span class="m">Software Test Engineer</span>
+<ul class="vi"><li>Phân loại lỗi trên Rally, viết các bước tái hiện chi tiết cho đội kỹ thuật.</li><li>Giảm 40% thời gian kiểm thử hồi quy bằng Selenium và NUnit.</li></ul>
+<ul class="en"><li>Triaged bugs in Rally with detailed replication steps for engineers.</li><li>Cut regression testing time by 40% with Selenium and NUnit.</li></ul></div></div>
+<div class="job"><span class="m">2016 – 2020</span><div><strong><span class="vi">Đại học Tôn Đức Thắng</span><span class="en">Ton Duc Thang University</span></strong><br><span class="m"><span class="vi">Cử nhân, Khoa học máy tính</span><span class="en">Bachelor, Computer Science</span></span></div></div>
+<div class="job"><span class="m"><span class="vi">Chứng chỉ</span><span class="en">Certificates</span></span><div>ISTQB CTFL (2022), MicroStrategy Analyst (2022), TOEIC 660</div></div>
+</div>
+</section>
+
+<section id="labs">
+<h2 class="cmd"><b>nam@danang:~$</b> labs --list</h2>
+<div class="rows">
+<button class="row" data-lab="lab-01"><span class="m">lab-01</span><span><strong><span class="vi">Sửa lỗi máy tính và Windows</span><span class="en">PC and Windows troubleshooting</span></strong><small><span class="vi">Máy chậm, lỗi khởi động, mất kết nối mạng</span><span class="en">Slow PCs, boot faults, lost connections</span></small></span><span class="st now"><span class="vi">Đang học</span><span class="en">Learning</span></span></button>
+<button class="row" data-lab="lab-02"><span class="m">lab-02</span><span><strong><span class="vi">Mạng văn phòng nhỏ</span><span class="en">Small office network</span></strong><small><span class="vi">Sơ đồ mạng, địa chỉ IP, Wi-Fi, máy in dùng chung</span><span class="en">Topology, IP plan, Wi-Fi, shared printer</span></small></span><span class="st next"><span class="vi">Sắp làm</span><span class="en">Planned</span></span></button>
+<button class="row" data-lab="lab-03"><span class="m">lab-03</span><span><strong><span class="vi">Quản lý tài khoản công ty</span><span class="en">Company account management</span></strong><small><span class="vi">Windows Server, Active Directory, phân quyền</span><span class="en">Windows Server, Active Directory, permissions</span></small></span><span class="st next"><span class="vi">Sắp làm</span><span class="en">Planned</span></span></button>
+</div>
+</section>
+
+<section id="blog">
+<h2 class="cmd"><b>nam@danang:~$</b> blog --todo</h2>
+<p class="m"><span class="vi">Ghi chép về chuyển đổi AI trong công ty, từ góc nhìn của người kiểm thử và hỗ trợ IT.</span><span class="en">Notes on AI adoption at work, from a tester moving into IT support. Posts are written in Vietnamese.</span></p>
+<div class="rows">
+<div class="todo"><span class="m" aria-hidden="true">[ ]</span><span class="vi">Công ty một người với AI</span><span class="en">The one-person company with AI</span><span class="st next">todo</span></div>
+<div class="todo"><span class="m" aria-hidden="true">[ ]</span><span>Claude Duet</span><span class="st next">todo</span></div>
+<div class="todo"><span class="m" aria-hidden="true">[ ]</span><span>Grok bot</span><span class="st next">todo</span></div>
+<div class="todo"><span class="m" aria-hidden="true">[ ]</span><span class="vi">Dùng Copilot và MCP để viết kịch bản kiểm thử</span><span class="en">Using Copilot and MCP to write test scripts</span><span class="st next">todo</span></div>
+<div class="todo"><span class="m" aria-hidden="true">[ ]</span><span class="vi">Công ty nhỏ nên bắt đầu chuyển đổi AI từ đâu?</span><span class="en">Where should a small company start with AI?</span><span class="st next">todo</span></div>
+<div class="todo"><span class="m" aria-hidden="true">[ ]</span><span class="vi">AI trong Helpdesk: việc nào giao, việc nào cần người duyệt?</span><span class="en">AI in the helpdesk: what to delegate, what to review</span><span class="st next">todo</span></div>
+</div>
+</section>
+
+<section id="roadmap">
+<h2 class="cmd"><b>nam@danang:~$</b> roadmap</h2>
+<p class="m"><span class="vi">Khóa Quản trị vận hành hệ thống, 80 buổi. Trạng thái được cập nhật sau mỗi học phần.</span><span class="en">System Administration course, 80 sessions. Status is updated after each module.</span></p>
+<div class="rows">
+<div class="row"><span class="m">01–17</span><span><strong><span class="vi">Máy tính và mạng căn bản</span><span class="en">PC hardware and basic networking</span></strong><small><span class="vi">Lắp ráp, xử lý sự cố, máy in, hosting và domain</span><span class="en">Assembly, troubleshooting, printers, hosting and domains</span></small></span><span class="st now"><span class="vi">Đang học</span><span class="en">Learning</span></span></div>
+<div class="row"><span class="m">18–32</span><span><strong><span class="vi">Hạ tầng mạng</span><span class="en">Network infrastructure</span></strong><small>TCP/IP, Access Point, FortiGate</small></span><span class="st next"><span class="vi">Sắp học</span><span class="en">Upcoming</span></span></div>
+<div class="row"><span class="m">33–51</span><span><strong><span class="vi">Hệ thống máy chủ</span><span class="en">Server systems</span></strong><small>Windows Server, Active Directory, DNS, DHCP, Linux</small></span><span class="st next"><span class="vi">Sắp học</span><span class="en">Upcoming</span></span></div>
+<div class="row"><span class="m">52–68</span><span><strong><span class="vi">Cloud và ảo hóa</span><span class="en">Cloud and virtualization</span></strong><small>Microsoft 365, Intune, VMware, Hyper-V</small></span><span class="st next"><span class="vi">Sắp học</span><span class="en">Upcoming</span></span></div>
+<div class="row"><span class="m">69–80</span><span><strong><span class="vi">Giám sát, vận hành và đồ án</span><span class="en">Monitoring, operations and final project</span></strong><small><span class="vi">Giám sát máy chủ, Asterisk, tiêu chuẩn vận hành IT</span><span class="en">Server monitoring, Asterisk, IT operating standards</span></small></span><span class="st next"><span class="vi">Sắp học</span><span class="en">Upcoming</span></span></div>
+</div>
+</section>
+
+<section id="contact">
+<h2 class="cmd"><b>nam@danang:~$</b> contact</h2>
+<dl class="contact"><dt>Email</dt><dd><a href="mailto:tranthanhnam.tpqn@gmail.com">tranthanhnam.tpqn@gmail.com</a></dd><dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/nam-tran-a11665172" target="_blank" rel="noopener">nam-tran-a11665172</a></dd><dt>GitHub</dt><dd><a href="https://github.com/namthtran98" target="_blank" rel="noopener">namthtran98</a></dd></dl>
+</section>
+</div>
+
+<article id="lab" lang="en">
+<button class="back" id="back">cd ..</button>
+<p class="cmd"><b>nam@danang:~$</b> open <span id="l-id"></span></p>
+<h1 id="l-title" tabindex="-1"></h1>
+<p><span id="l-status" class="st"></span></p>
+<h3 id="h-a">Scenario</h3><p id="l-scenario"></p>
+<h3 id="h-b">What this lab covers</h3><ul id="l-covers"></ul>
+<h3 id="h-c">Evidence</h3>
+<div class="empty" id="l-empty">No evidence yet. The steps, screenshots and ticket notes will appear here when this lab is finished.</div>
+</article>
+</main>
+
+<div class="dock"><output id="out" aria-live="polite"></output><form id="f"><label for="i"><span class="host">nam@danang:</span>~$</label><input id="i" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="help"></form></div>
+
+<script>
+const $=id=>document.getElementById(id),root=document.documentElement;
+const labs={
+'lab-01':['PC and Windows troubleshooting','Learning','now','Office staff report slow computers, startup errors and lost network connections.',['Record the symptoms and ask the right questions','Isolate hardware, Windows or network causes','Apply the fix and confirm it with the user','Write a short guide to prevent a repeat']],
+'lab-02':['Small office network','Planned','next','A small office needs wired and wireless access and one shared printer.',['Draw the topology and IP plan','Set up the router, switch and access point','Share a printer and test from each device','Diagnose a deliberate connection fault']],
+'lab-03':['Company account management','Planned','next','A company needs one place to manage staff accounts and access to shared folders.',['Install Windows Server and Active Directory','Create users and groups by department','Assign shared folder permissions','Handle a password reset and a staff departure']]
+};
+const T={vi:{help:'about  experience  labs  blog  roadmap  contact\nopen lab-01   mở một lab\ncv            tải CV\nlang          đổi ngôn ngữ\nclear         xóa dòng này',bad:c=>`Không có lệnh "${c}". Gõ help để xem các lệnh.`,nolab:'Không có mục này. Thử: open lab-01',cv:'Bản xem trước: file CV sẽ được gắn khi dựng trang.'},
+en:{help:'about  experience  labs  blog  roadmap  contact\nopen lab-01   open a lab\ncv            download the CV\nlang          switch language\nclear         clear this message',bad:c=>`Command "${c}" not found. Type help to see all commands.`,nolab:'Nothing by that name. Try: open lab-01',cv:'Preview: the CV file will be attached when the site is built.'}};
+const t=()=>T[root.lang],say=s=>$('out').textContent=s;
+let cur='labs';
+function home(){document.body.classList.remove('reading')}
+function go(id){home();say('');$(id).scrollIntoView()}
+function openLab(id){const l=id&&id.startsWith('lab-')&&labs[id];if(!l)return say(t().nolab);const post=id.startsWith('post');cur=post?'blog':'labs';$('lab').lang=post?'vi':'en';$('h-a').textContent=post?'Câu hỏi chính':'Scenario';$('h-b').textContent=post?'Nội dung bài':'What this lab covers';$('h-c').textContent=post?'Bài viết':'Evidence';$('l-empty').textContent=post?'Bài này chưa được viết. Nội dung sẽ xuất hiện ở đây khi hoàn thành.':'No evidence yet. The steps, screenshots and ticket notes will appear here when this lab is finished.';$('l-id').textContent=id;$('l-title').textContent=l[0];$('l-status').textContent=l[1];$('l-status').className='st '+l[2];$('l-scenario').textContent=l[3];$('l-covers').replaceChildren(...l[4].map(x=>{const e=document.createElement('li');e.textContent=x;return e}));document.body.classList.add('reading');say('');scrollTo(0,0);$('l-title').focus({preventScroll:true})}
+function lang(){root.lang=root.lang==='vi'?'en':'vi';const vi=root.lang==='vi';$('lang').textContent=vi?'EN':'VI';$('lang').setAttribute('aria-label',vi?'Switch to English':'Chuyển sang tiếng Việt');say('')}
+function run(raw){const [c,a]=raw.trim().toLowerCase().split(/\s+/);if(!c)return;if(c==='whoami')return go('about');if(['about','experience','labs','blog','roadmap','contact'].includes(c))return go(c);if(c==='open')return openLab(a);if(c==='cd')return go(cur);if(c==='lang')return lang();if(c==='clear')return say('');if(c==='cv')return say(t().cv);if(c==='help')return say(t().help);say(t().bad(c))}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+document.querySelectorAll('[data-lab]').forEach(b=>b.onclick=()=>openLab(b.dataset.lab));
+$('back').onclick=()=>go(cur);$('lang').onclick=lang;$('cv').onclick=()=>say(t().cv);
+$('f').onsubmit=e=>{e.preventDefault();run($('i').value);$('i').value=''};
+</script>
+</body>
+</html>

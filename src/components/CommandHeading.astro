@@ -1,0 +1,22 @@
+---
+interface Props {
+  command: string;
+}
+
+const { command } = Astro.props;
+---
+
+<h2><b>nam@danang:~$</b> {command}</h2>
+
+<style>
+  h2 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    font-weight: 400;
+  }
+
+  b {
+    color: var(--accent);
+    font-weight: 400;
+  }
+</style>
