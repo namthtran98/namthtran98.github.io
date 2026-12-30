@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import portrait from '../assets/nam-tran.png';
 import { profile } from '../data/profile';
 import { roadmap } from '../data/roadmap';
 import type { Lang } from '../i18n';
@@ -48,10 +50,21 @@ const handle = (url: string) => url.split('/').filter(Boolean).at(-1);
   alternates={{ vi: homePath('vi'), en: homePath('en') }}
 >
   <section id="about">
-    <p class="whoami"><b>nam@danang:~$</b> whoami</p>
-    <h1>{profile.name[lang]}</h1>
-    <p>{profile.intro[lang]}</p>
-    <p class="muted">{profile.location[lang]}</p>
+    <div>
+      <p class="whoami"><b>nam@danang:~$</b> whoami</p>
+      <h1>{profile.name[lang]}</h1>
+      <p>{profile.intro[lang]}</p>
+      <p class="muted">{profile.location[lang]}</p>
+    </div>
+    <Image
+      class="portrait"
+      src={portrait}
+      alt={profile.portraitAlt[lang]}
+      width={200}
+      height={200}
+      densities={[1, 2]}
+      loading="eager"
+    />
   </section>
 
   <section id="experience">
@@ -176,6 +189,18 @@ const handle = (url: string) => url.split('/').filter(Boolean).at(-1);
     margin-bottom: 52px;
   }
 
+  #about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 24px 40px;
+  }
+
+  .portrait {
+    display: block;
+    border: 1px solid var(--line);
+  }
+
   .whoami {
     max-width: none;
     margin: 0 0 10px;
@@ -278,6 +303,10 @@ const handle = (url: string) => url.split('/').filter(Boolean).at(-1);
   }
 
   @media (max-width: 680px) {
+    #about {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
     .row {
       grid-template-columns: minmax(0, 1fr) auto;
       gap: 4px 12px;

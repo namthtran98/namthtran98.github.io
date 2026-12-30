@@ -2,6 +2,7 @@ import type { Text } from '../i18n';
 
 export const profile = {
   name: { vi: 'Trần Thanh Nam', en: 'Nam Tran' } satisfies Text,
+  portraitAlt: { vi: 'Ảnh chân dung Trần Thanh Nam', en: 'Portrait of Nam Tran' } satisfies Text,
   intro: {
     vi: 'Tôi có hơn 3 năm kiểm thử phần mềm và đang chuyển hướng sang hỗ trợ, vận hành hạ tầng IT. Việc quen thuộc nhất của tôi là tìm nguyên nhân lỗi và viết lại rõ ràng để người khác xử lý được.',
     en: 'I have more than 3 years in software testing and I am moving into IT support and infrastructure operations. What I do best is find the cause of a fault and write it up so others can act on it.',
