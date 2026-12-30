@@ -83,7 +83,7 @@ None found. Searched: the repo root and `e2e/`.
 2. Run `npm ci` in the repo root and in `e2e/`.
 3. Run `./node_modules/.bin/playwright install chromium` in `e2e/`.
 4. No env var or secret is necessary.
-5. The stack has no preview service for this site. Port 4321 belongs to another repo of the stack.
+5. The stack previews this site as the service `profile` on port 4322. Set `service: "profile"` on each capture. The default service `web` on port 4321 is EngHub, another repo of the stack.
 
 ## Determinism
 
