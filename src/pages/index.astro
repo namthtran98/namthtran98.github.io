@@ -1,0 +1,13 @@
+---
+import { profile } from '../data/profile';
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  lang="vi"
+  title={`${profile.name.vi} | IT Helpdesk, System Admin`}
+  description={profile.intro.vi}
+  alternates={{ vi: '/', en: '/en/' }}
+>
+  <h1>{profile.name.vi}</h1>
+</Base>

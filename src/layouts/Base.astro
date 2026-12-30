@@ -1,0 +1,44 @@
+---
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/700.css';
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Prompt from '../components/Prompt.astro';
+import type { Lang, Section } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Đường dẫn của trang này ở cả hai ngôn ngữ. Bỏ trống khi trang chỉ có một ngôn ngữ. */
+  alternates?: Record<Lang, string>;
+  section?: Section;
+}
+
+const { lang, title, description, alternates, section } = Astro.props;
+const absolute = (path: string) => new URL(path, Astro.site).href;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={absolute(Astro.url.pathname)} />
+    {
+      alternates &&
+        Object.entries(alternates).map(([hreflang, path]) => (
+          <link rel="alternate" hreflang={hreflang} href={absolute(path)} />
+        ))
+    }
+  </head>
+  <body>
+    <Nav lang={lang} alternates={alternates} section={section} />
+    <main>
+      <slot />
+    </main>
+    <Prompt lang={lang} section={section} />
+  </body>
+</html>
