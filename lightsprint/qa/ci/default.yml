@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://app.lightsprint.ai/schemas/qa-ci-config.schema.json
+version: 1
+runner: 'Playwright'
+config: 'e2e/playwright.config.ts'
+selects: 'testDir e2e/tests, every *.spec.ts, projects desktop (1280x800) and mobile (390x844)'
+target: change
+spend: none
+timing: gating
+prelude:
+  - name: install
+    kind: setup
+    cwd: 'namthtran98-github-io'
+    timeoutSeconds: 600
+    run: |
+      set -euo pipefail
+      export PATH="$(dirname "$(npx -y -p node@24 -c 'which node')"):$PATH"
+      npm ci
+      npm ci --prefix e2e
+      npm --prefix e2e exec -- playwright install --with-deps chromium
+env:
+  - rule: 'CI=1 turns on forbidOnly. retries stays 0. The webServer still builds the site itself.'
+    evidence: ['e2e/playwright.config.ts:10', 'e2e/playwright.config.ts:30']
+  - rule: 'Astro needs Node 24, so each step puts Node 24 first in PATH.'
+    evidence: ['package.json:7']
+steps:
+  - name: e2e
+    kind: test
+    cwd: 'namthtran98-github-io/e2e'
+    timeoutSeconds: 900
+    junit: test-results/junit.xml
+    run: |
+      set -euo pipefail
+      export PATH="$(dirname "$(npx -y -p node@24 -c 'which node')"):$PATH"
+      PLAYWRIGHT_JUNIT_OUTPUT_NAME=test-results/junit.xml ./node_modules/.bin/playwright test --retries=0 --reporter=junit
+shards: { kind: none }
+selectFiles: 'Append the spec paths relative to e2e to the playwright command, for example tests/visitor-profile.spec.ts.'
+blockedTriage:
+  - phase: 'step:e2e'
+    symptom: 'Node.js v22 is not supported by Astro'
+    action: 'Put Node 24 first in PATH in that step.'
+    evidence: ['package.json:7']
+  - phase: 'step:e2e'
+    symptom: 'http://127.0.0.1:4341 is already used, or the webServer times out'
+    action: 'Free the port. Read the astro build error above the timeout.'
+    evidence: ['e2e/playwright.config.ts:23']
+evidence: ['e2e/playwright.config.ts:6', 'e2e/package.json:6']

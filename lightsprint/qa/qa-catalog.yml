@@ -1,0 +1,125 @@
+schemaVersion: 1
+commitSha: "ab34d3b26520"
+fixtures:
+  - name: webServer
+    file: e2e/playwright.config.ts
+    description: Builds the site and previews it on 127.0.0.1:4341.
+tests:
+  - key: visitor-reads-profile-and-opens-lab
+    title: It lets a visitor read the profile, switch to English and open a lab
+    summary: A visitor reads the Vietnamese profile, switches to English, opens a lab and comes back, with no outside request.
+    file: e2e/tests/visitor-profile.spec.ts
+    testTitle: "@smoke khách đọc hồ sơ, đổi sang tiếng Anh, mở lab rồi quay lại"
+    line: 18
+    area: Portfolio pages
+    feature: Visitor profile
+    config: default · desktop, mobile
+    suite: smoke
+    runStatus: Local only
+    tags: ["@smoke"]
+    fixtures: [webServer]
+    steps:
+      - kind: setup
+        title: Use a 1280×800 window and record requests and errors
+      - kind: action
+        title: Open the home page
+        substeps:
+          - { kind: check, title: "The H1 reads Trần Thanh Nam" }
+          - { kind: check, title: "JetBrains Mono 400 and 700 are loaded" }
+      - kind: action
+        title: Scroll through the page
+        substeps:
+          - { kind: check, title: "All six sections show a heading" }
+      - kind: check
+        title: The email and LinkedIn links have the correct addresses
+      - kind: check
+        title: The HTML of the home page has no Vietnamese phone number
+      - kind: check
+        title: The blog shows six todo topics and no link
+      - kind: action
+        title: Select EN
+        substeps:
+          - { kind: check, title: "The English home page opens with the H1 Nam Tran" }
+      - kind: action
+        title: Open the lab PC and Windows troubleshooting
+        substeps:
+          - { kind: check, title: "The page /labs/lab-01/ opens with the lab title" }
+          - { kind: check, title: "Evidence shows No evidence yet" }
+      - kind: action
+        title: Select cd ..
+        substeps:
+          - { kind: check, title: "The labs section of the English home page is in view" }
+      - kind: action
+        title: Open the home page with JavaScript off
+        substeps:
+          - { kind: check, title: "The name, a job and a lab are visible" }
+      - kind: action
+        title: Open the home page at a width of 360px
+        substeps:
+          - { kind: check, title: "The page has no horizontal scroll" }
+      - kind: check
+        title: No request left the site origin and no request or console error occurred
+  - key: visitor-navigates-with-command-bar
+    title: It lets a visitor move through the site with the command bar
+    summary: Typed commands open sections, labs and the other language, and wrong input shows a message and nothing else.
+    file: e2e/tests/terminal-prompt.spec.ts
+    testTitle: "@feature khách điều hướng bằng thanh lệnh"
+    line: 20
+    area: Portfolio pages
+    feature: Command bar
+    config: default · desktop, mobile
+    suite: feature
+    runStatus: Local only
+    tags: ["@feature"]
+    fixtures: [webServer]
+    steps:
+      - kind: setup
+        title: Use a 1280×800 window with reduced motion
+      - kind: action
+        title: Open the home page
+        substeps:
+          - { kind: check, title: "Both font weights load and the command input has no focus" }
+      - kind: action
+        title: Type help
+        substeps:
+          - { kind: check, title: "The output lists labs, blog and open lab-01" }
+      - kind: action
+        title: Type ROADMAP with spaces and capital letters
+        substeps:
+          - { kind: check, title: "The roadmap section comes into view" }
+      - kind: action
+        title: Type open lab-01
+        substeps:
+          - { kind: check, title: "The lab page opens" }
+      - kind: action
+        title: Type cd ..
+        substeps:
+          - { kind: check, title: "The labs section of the home page is in view" }
+      - kind: action
+        title: Type lang
+        substeps:
+          - { kind: check, title: "The English page opens at the labs section" }
+      - kind: action
+        title: Type sudo
+        substeps:
+          - { kind: check, title: "The output says that the command is not found" }
+      - kind: action
+        title: Type open lab-99
+        substeps:
+          - { kind: check, title: "The output says that nothing has that name and the address stays" }
+      - kind: action
+        title: Type open for a blog post that is still todo
+        substeps:
+          - { kind: check, title: "The output shows the same message and the address stays" }
+      - kind: action
+        title: Type an image tag
+        substeps:
+          - { kind: check, title: "The tag shows as text, with no new image and no dialog" }
+      - kind: action
+        title: Type clear
+        substeps:
+          - { kind: check, title: "The output is empty" }
+      - kind: action
+        title: Open the home page with JavaScript off and select contact
+        substeps:
+          - { kind: check, title: "No command bar shows and the contact section comes into view" }
