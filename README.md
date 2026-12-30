@@ -23,28 +23,53 @@ Sau đó, mỗi lần push lên `main`, workflow `.github/workflows/deploy.yml` 
 
 ## Thêm lab
 
-Tạo file `src/content/labs/<id>.md` với các trường:
+Tạo file `src/content/labs/<id>.md`. Các trường:
 
-- `order`: số thứ tự hiển thị
-- `title`: tên lab
-- `summary`: tóm tắt ngắn
-- `status`: trạng thái lab
-- `scenario`: kịch bản thực hành
-- `covers`: nội dung lab bao quát
-- `completedAt`: ngày hoàn thành
+- `order`: số thứ tự hiển thị (số).
+- `title`: object có `vi` và `en`.
+- `summary`: object có `vi` và `en`.
+- `status`: một trong `planned`, `learning`, `done`.
+- `scenario`: chuỗi tiếng Anh.
+- `covers`: danh sách chuỗi tiếng Anh.
+- `completedAt`: ngày hoàn thành. Chỉ bắt buộc khi `status: done`.
+
+Ví dụ:
+
+```yaml
+---
+order: 1
+title:
+  vi: Kiểm thử đăng nhập
+  en: Login testing
+summary:
+  vi: Viết test case cho form đăng nhập.
+  en: Write test cases for the login form.
+status: done
+scenario: Test a login form with valid and invalid inputs.
+covers:
+  - Boundary values
+  - Error messages
+completedAt: 2026-03-15
+---
+```
 
 Phần thân Markdown là bằng chứng của lab. Khi `status: done`, bắt buộc phải có phần thân.
 
 ## Đổi trạng thái học phần
 
-Sửa trạng thái trong `src/data/roadmap.ts`.
+Sửa `status` trong `src/data/roadmap.ts`. Các giá trị hợp lệ:
+
+- `upcoming`: chưa học.
+- `learning`: đang học.
+- `done`: đã xong.
 
 ## Đăng blog
 
 1. Mở `src/content/blog/<slug>.md`.
-2. Đổi `todo` thành `published`.
+2. Đổi `status: todo` thành `status: published`.
 3. Thêm `publishedAt` và `description`.
-4. Viết nội dung bài.
+4. Viết `title` là object có `vi` và `en`.
+5. Viết nội dung bài.
 
 ## CV
 
