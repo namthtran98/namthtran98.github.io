@@ -25,6 +25,7 @@ tests:
         title: Open the home page
         substeps:
           - { kind: check, title: "The H1 reads Trần Thanh Nam" }
+          - { kind: check, title: "The portrait loads with Vietnamese alt text" }
           - { kind: check, title: "JetBrains Mono 400 and 700 are loaded" }
       - kind: action
         title: Scroll through the page
@@ -40,6 +41,7 @@ tests:
         title: Select EN
         substeps:
           - { kind: check, title: "The English home page opens with the H1 Nam Tran" }
+          - { kind: check, title: "The portrait loads with English alt text" }
       - kind: action
         title: Open the lab PC and Windows troubleshooting
         substeps:

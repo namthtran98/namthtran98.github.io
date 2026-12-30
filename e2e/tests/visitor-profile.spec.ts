@@ -41,9 +41,17 @@ test('@smoke khách đọc hồ sơ, đổi sang tiếng Anh, mở lab rồi qua
   // Sáu mục không có tên truy cập được, nên định vị bằng id là đích của link trên menu.
   const section = (id: string) => page.locator(`section#${id}`);
 
+  const expectPortrait = async (alt: string) => {
+    const portrait = section('about').getByRole('img', { name: alt, exact: true });
+    await expect(portrait).toBeVisible();
+    // naturalWidth chỉ lớn hơn 0 khi trình duyệt đã tải và giải mã được ảnh.
+    await expect.poll(() => portrait.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  };
+
   await test.step('1. Trang chính hiện tên "Trần Thanh Nam"', async () => {
     await page.goto('/');
     await expect(h1).toHaveText('Trần Thanh Nam');
+    await expectPortrait('Ảnh chân dung Trần Thanh Nam');
 
     const weights = await page.evaluate(async () => {
       await document.fonts.ready;
@@ -88,6 +96,7 @@ test('@smoke khách đọc hồ sơ, đổi sang tiếng Anh, mở lab rồi qua
     await expect(page).toHaveURL('/en/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(h1).toHaveText('Nam Tran');
+    await expectPortrait('Portrait of Nam Tran');
   });
 
   await test.step(`7. Mở lab "${LAB}"`, async () => {
