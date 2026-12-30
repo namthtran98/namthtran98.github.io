@@ -11,9 +11,16 @@ interface Props {
 
 const { lang, section } = Astro.props;
 
-const targets = [
-  ...(await getLabs()).map((lab) => [lab.id, labPath(lab.id)]),
-  ...(await getPublishedPosts()).map((post) => [post.id, postPath(post.id)]),
+/** Đường dẫn của từng mục theo ngôn ngữ. Bài blog chỉ có một bản nên dùng chung đường dẫn. */
+const targets: [string, Record<Lang, string>][] = [
+  ...(await getLabs()).map((lab): [string, Record<Lang, string>] => [
+    lab.id,
+    { vi: labPath(lab.id, 'vi'), en: labPath(lab.id, 'en') },
+  ]),
+  ...(await getPublishedPosts()).map((post): [string, Record<Lang, string>] => [
+    post.id,
+    { vi: postPath(post.id), en: postPath(post.id) },
+  ]),
 ];
 ---
 

@@ -29,8 +29,8 @@ Tạo file `src/content/labs/<id>.md`. Các trường:
 - `title`: object có `vi` và `en`.
 - `summary`: object có `vi` và `en`.
 - `status`: một trong `planned`, `learning`, `done`.
-- `scenario`: chuỗi tiếng Anh.
-- `covers`: danh sách chuỗi tiếng Anh.
+- `scenario`: object có `vi` và `en`.
+- `covers`: danh sách, mỗi mục là object có `vi` và `en`.
 - `completedAt`: ngày hoàn thành. Chỉ bắt buộc khi `status: done`.
 
 Ví dụ:
@@ -45,15 +45,21 @@ summary:
   vi: Viết test case cho form đăng nhập.
   en: Write test cases for the login form.
 status: done
-scenario: Test a login form with valid and invalid inputs.
+scenario:
+  vi: Kiểm thử form đăng nhập với dữ liệu hợp lệ và không hợp lệ.
+  en: Test a login form with valid and invalid inputs.
 covers:
-  - Boundary values
-  - Error messages
+  - vi: Giá trị biên
+    en: Boundary values
+  - vi: Thông báo lỗi
+    en: Error messages
 completedAt: 2026-03-15
 ---
 ```
 
-Phần thân Markdown là bằng chứng của lab. Khi `status: done`, bắt buộc phải có phần thân.
+Mỗi lab có hai trang: `/labs/<id>/` (tiếng Việt) và `/en/labs/<id>/` (tiếng Anh).
+
+Phần thân Markdown là bằng chứng của lab, dùng chung cho cả hai trang. Khi `status: done`, bắt buộc phải có phần thân.
 
 ## Đổi trạng thái học phần
 

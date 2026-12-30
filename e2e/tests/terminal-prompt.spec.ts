@@ -66,39 +66,47 @@ test('@feature khách điều hướng bằng thanh lệnh', async ({ page, brow
     await expect(heading).toBeInViewport();
   });
 
-  await test.step('4. "open lab-01" mở trang lab', async () => {
+  await test.step('4. "open lab-01" mở trang lab tiếng Việt', async () => {
     await type('open lab-01');
     await page.waitForURL('/labs/lab-01/');
-    await expect(page.getByRole('heading', { level: 1, name: 'PC and Windows troubleshooting' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Sửa lỗi máy tính và Windows' })).toBeVisible();
   });
 
-  await test.step('5. "cd .." về mục labs của trang chính', async () => {
+  await test.step('5. "lang" trên trang lab đổi ngôn ngữ, giữ nguyên lab', async () => {
+    await type('lang');
+    await page.waitForURL('/en/labs/lab-01/');
+    await expect(page.getByRole('heading', { level: 1, name: 'PC and Windows troubleshooting' })).toBeVisible();
+    await type('lang');
+    await page.waitForURL('/labs/lab-01/');
+  });
+
+  await test.step('6. "cd .." về mục labs của trang chính', async () => {
     await type('cd ..');
     await page.waitForURL('/#labs');
     await expect(sectionHeading(page, 'labs --list')).toBeInViewport();
   });
 
-  await test.step('6. "lang" chuyển sang trang tiếng Anh, giữ mục đang xem', async () => {
+  await test.step('7. "lang" chuyển sang trang tiếng Anh, giữ mục đang xem', async () => {
     await type('lang');
     await page.waitForURL('/en/#labs');
     await expect(page.getByText('Small office network', { exact: true })).toBeVisible();
   });
 
-  await test.step('7. "sudo" báo lệnh không tồn tại', async () => {
+  await test.step('8. "sudo" báo lệnh không tồn tại', async () => {
     await type('sudo');
     await expect(output).toHaveText(unknownCommand('sudo'));
   });
 
-  await test.step('8. "open lab-99" báo không có mục, URL không đổi', async () => {
+  await test.step('9. "open lab-99" báo không có mục, URL không đổi', async () => {
     await type('open lab-99');
     await expect(output).toHaveText(NO_TARGET);
     await expect(page).toHaveURL('/en/#labs');
   });
 
-  await test.step('9. "open" với bài blog todo báo cùng câu, URL không đổi', async () => {
+  await test.step('10. "open" với bài blog todo báo cùng câu, URL không đổi', async () => {
     const todoPost = page.getByText('Claude Duet', { exact: true }).locator('..');
     await expect(todoPost).toContainText('todo');
-    // Xóa câu của bước 8, để câu dưới đây chắc chắn là kết quả mới.
+    // Xóa câu của bước 9, để câu dưới đây chắc chắn là kết quả mới.
     await type('clear');
     await expect(output).toBeEmpty();
 
@@ -107,7 +115,7 @@ test('@feature khách điều hướng bằng thanh lệnh', async ({ page, brow
     await expect(page).toHaveURL('/en/#labs');
   });
 
-  await test.step('10. Thẻ img gõ vào chỉ hiện dạng chữ', async () => {
+  await test.step('11. Thẻ img gõ vào chỉ hiện dạng chữ', async () => {
     const images = await page.locator('img').count();
     await type(XSS);
     await expect(output).toHaveText(unknownCommand(XSS));
@@ -115,13 +123,27 @@ test('@feature khách điều hướng bằng thanh lệnh', async ({ page, brow
     expect(dialogs).toEqual([]);
   });
 
-  await test.step('11. "clear" làm trống vùng kết quả', async () => {
+  await test.step('12. "clear" làm trống vùng kết quả', async () => {
     await type('clear');
     await expect(output).toBeEmpty();
     expect(dialogs).toEqual([]);
   });
 
-  await test.step('12. Tắt JavaScript: không có thanh lệnh, menu vẫn dùng được', async () => {
+  await test.step('13. Đang xem tiếng Anh: "open lab-01" và "cd .." giữ tiếng Anh', async () => {
+    await type('open lab-01');
+    await page.waitForURL('/en/labs/lab-01/');
+    await type('cd ..');
+    await page.waitForURL('/en/#labs');
+  });
+
+  await test.step('14. "open lab-01" từ trang 404 mở bản theo ngôn ngữ đã xem', async () => {
+    await page.goto('/khong-co-trang-nay/');
+    await expect(page.getByRole('heading', { level: 1, name: 'command not found' })).toBeVisible();
+    await type('open lab-01');
+    await page.waitForURL('/en/labs/lab-01/');
+  });
+
+  await test.step('15. Tắt JavaScript: không có thanh lệnh, menu vẫn dùng được', async () => {
     // Context tạo tay không tự quay video, nên khai báo recordVideo riêng.
     const context = await browser.newContext({
       baseURL,

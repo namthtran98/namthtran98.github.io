@@ -36,7 +36,7 @@ const label = dock.querySelector<HTMLElement>('.name')!;
 
 const section = dock.dataset.section as Section | undefined;
 const cv = dock.dataset.cv;
-const targets = new Map<string, string>(JSON.parse(dock.dataset.targets!));
+const targets = new Map<string, Record<Lang, string>>(JSON.parse(dock.dataset.targets!));
 
 const alternate = (lang: Lang) => document.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${lang}"]`);
 
@@ -98,7 +98,7 @@ function run(raw: string) {
   const [name, arg, ...rest] = command.split(' ');
 
   if (name === 'open') {
-    const path = rest.length ? undefined : targets.get(arg);
+    const path = rest.length ? undefined : targets.get(arg)?.[seenLang()];
     return path ? go(path) : say(messages[seenLang()].noTarget);
   }
 

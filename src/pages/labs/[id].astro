@@ -1,9 +1,5 @@
 ---
-import { render } from 'astro:content';
-import BackLink from '../../components/BackLink.astro';
-import Prose from '../../components/Prose.astro';
-import StatusLabel from '../../components/StatusLabel.astro';
-import Base from '../../layouts/Base.astro';
+import LabPage from '../../components/LabPage.astro';
 import { getLabs, type Lab } from '../../lib/content';
 
 export async function getStaticPaths() {
@@ -13,65 +9,6 @@ export async function getStaticPaths() {
 interface Props {
   lab: Lab;
 }
-
-const { lab } = Astro.props;
-const { title, status, scenario, covers } = lab.data;
-const Evidence = lab.body?.trim() ? (await render(lab)).Content : null;
 ---
 
-<Base lang="en" title={`${title.en} | Nam Tran`} description={scenario} section="labs">
-  <article>
-    <BackLink section="labs" />
-    <p class="cmd"><b>nam@danang:~$</b> open {lab.id}</p>
-    <h1>{title.en}</h1>
-    <p><StatusLabel status={status} lang="en" /></p>
-
-    <h2>Scenario</h2>
-    <p>{scenario}</p>
-
-    <h2>What this lab covers</h2>
-    <ul>
-      {covers.map((item) => <li>{item}</li>)}
-    </ul>
-
-    <h2>Evidence</h2>
-    {
-      Evidence ? (
-        <Prose>
-          <Evidence />
-        </Prose>
-      ) : (
-        <p class="empty">
-          No evidence yet. The steps, screenshots and ticket notes will appear here when this lab is finished.
-        </p>
-      )
-    }
-  </article>
-</Base>
-
-<style>
-  .cmd {
-    margin: 0 0 10px;
-  }
-
-  .cmd b {
-    color: var(--accent);
-    font-weight: 400;
-  }
-
-  h1 {
-    font-size: clamp(26px, 4vw, 36px);
-  }
-
-  h2 {
-    margin: 28px 0 6px;
-    font-size: 17px;
-  }
-
-  .empty {
-    padding: 20px;
-    border: 1px dashed var(--line);
-    border-radius: 6px;
-    color: var(--muted);
-  }
-</style>
+<LabPage lab={Astro.props.lab} lang="vi" />
