@@ -1,0 +1,45 @@
+---
+import type { Section } from '../i18n';
+import { homePath } from '../lib/paths';
+
+interface Props {
+  section?: Section;
+}
+
+const { section } = Astro.props;
+const hash = section ? `#${section}` : '';
+---
+
+<a href={`${homePath('vi')}${hash}`} data-back={hash}>cd ..</a>
+
+<script>
+  import { homePath } from '../lib/paths';
+
+  function syncBack() {
+    // localStorage ném lỗi khi trình duyệt chặn lưu trữ, khi đó giữ link về "/".
+    try {
+      const seen = localStorage.getItem('lang') === 'en' ? 'en' : 'vi';
+      document.querySelectorAll<HTMLAnchorElement>('[data-back]').forEach((link) => {
+        link.href = `${homePath(seen)}${link.dataset.back}`;
+      });
+    } catch {}
+  }
+
+  addEventListener('pageshow', syncBack);
+</script>
+
+<style>
+  a {
+    display: inline-block;
+    margin-bottom: 28px;
+    padding: 7px 14px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  a:hover {
+    background: var(--raise);
+  }
+</style>
