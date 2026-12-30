@@ -249,6 +249,10 @@ const handle = (url: string) => url.split('/').filter(Boolean).at(-1);
     padding: 10px 12px;
   }
 
+  .post > [aria-hidden] {
+    white-space: nowrap;
+  }
+
   .post > :last-child {
     margin-left: auto;
   }
