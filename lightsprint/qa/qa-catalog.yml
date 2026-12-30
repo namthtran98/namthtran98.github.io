@@ -89,6 +89,11 @@ tests:
         substeps:
           - { kind: check, title: "Both font weights load and the command input has no focus" }
       - kind: action
+        title: Press the / key
+        substeps:
+          - { kind: check, title: "The command input gets the focus and stays empty" }
+          - { kind: check, title: "A second / shows in the input as text" }
+      - kind: action
         title: Type help
         substeps:
           - { kind: check, title: "The output lists labs, blog and open lab-01" }

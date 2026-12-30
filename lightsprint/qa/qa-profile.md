@@ -175,7 +175,7 @@ None found. Searched: `src/` and `astro.config.mjs` for `NODE_ENV`, `process.env
 - Symptom: a context from `browser.newContext()` records no video.
 - Cause: the `video` option applies to the fixture context only.
 - Action: set `recordVideo` on the context.
-- Evidence: `e2e/tests/terminal-prompt.spec.ts:153`
+- Evidence: `e2e/tests/terminal-prompt.spec.ts:164`
 - Source: task NAMSWO-64 and NAMSWO-65, 2026-12-30
 
 ### Output clears after navigation

@@ -54,6 +54,17 @@ test('@feature khách điều hướng bằng thanh lệnh', async ({ page, brow
     await expect(input).not.toBeFocused();
   });
 
+  await test.step('1b. Phím "/" đưa con trỏ vào ô nhập, trong ô nhập thì gõ ra "/"', async () => {
+    await page.keyboard.press('Control+/');
+    await expect(input).not.toBeFocused();
+    await page.keyboard.press('/');
+    await expect(input).toBeFocused();
+    await expect(input).toHaveValue('');
+    await page.keyboard.press('/');
+    await expect(input).toHaveValue('/');
+    await input.clear();
+  });
+
   await test.step('2. "help" liệt kê labs, blog và open lab-01', async () => {
     await type('help');
     await expect(output).toHaveText(/\blabs\b.*\bblog\b.*open lab-01/s);
