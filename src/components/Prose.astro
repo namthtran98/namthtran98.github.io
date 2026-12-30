@@ -1,0 +1,47 @@
+---
+// Khung cho Markdown đã render: ảnh co theo màn hình, bảng và khối lệnh tự cuộn.
+---
+
+<div class="prose">
+  <slot />
+</div>
+
+<style>
+  .prose :global(img) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .prose :global(table) {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    margin: 0 0 14px;
+    overflow-x: auto;
+    border-collapse: collapse;
+    overflow-wrap: normal;
+  }
+
+  .prose :global(:is(th, td)) {
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .prose :global(pre) {
+    max-width: 100%;
+    margin: 0 0 14px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    /* Shiki gắn màu nền bằng style inline. */
+    background: var(--raise) !important;
+    overflow-wrap: normal;
+  }
+
+  .prose :global(code) {
+    font-family: inherit;
+  }
+</style>

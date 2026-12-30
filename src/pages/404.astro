@@ -1,0 +1,23 @@
+---
+import BackLink from '../components/BackLink.astro';
+import Base from '../layouts/Base.astro';
+---
+
+<Base lang="vi" title="404 | Trần Thanh Nam" description="Không tìm thấy trang này.">
+  <p><b>nam@danang:~$</b> open 404</p>
+  <h1>command not found</h1>
+  <p>Không tìm thấy trang này.</p>
+  <p class="muted" lang="en">This page does not exist.</p>
+  <BackLink />
+</Base>
+
+<style>
+  b {
+    color: var(--accent);
+    font-weight: 400;
+  }
+
+  h1 {
+    font-size: clamp(26px, 4vw, 36px);
+  }
+</style>
