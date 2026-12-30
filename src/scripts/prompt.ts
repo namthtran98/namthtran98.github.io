@@ -120,6 +120,14 @@ form.addEventListener('submit', (event) => {
   input.value = '';
 });
 
+// Phím "/" đưa con trỏ vào thanh lệnh. Đang gõ lệnh thì "/" vẫn là ký tự thường.
+addEventListener('keydown', (event) => {
+  if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (document.activeElement === input) return;
+  event.preventDefault();
+  input.focus();
+});
+
 // pageshow chạy cả khi quay lại bằng nút Back (bfcache), lúc đó ngôn ngữ đã xem có thể đã đổi.
 addEventListener('pageshow', () => {
   const lang = seenLang();
