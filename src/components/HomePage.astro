@@ -1,0 +1,310 @@
+---
+import { profile } from '../data/profile';
+import { roadmap } from '../data/roadmap';
+import type { Lang } from '../i18n';
+import Base from '../layouts/Base.astro';
+import { getLabs, getPosts } from '../lib/content';
+import { homePath, labPath, postPath } from '../lib/paths';
+import CommandHeading from './CommandHeading.astro';
+import StatusLabel from './StatusLabel.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const labs = await getLabs();
+const posts = await getPosts();
+
+const t = {
+  vi: {
+    certificates: 'Chứng chỉ',
+    blog: 'Ghi chép về chuyển đổi AI trong công ty, từ góc nhìn của người kiểm thử và hỗ trợ IT.',
+    roadmap: 'Khóa Quản trị vận hành hệ thống, 80 buổi. Trạng thái được cập nhật sau mỗi học phần.',
+  },
+  en: {
+    certificates: 'Certificates',
+    blog: 'Notes on AI adoption at work, from a tester moving into IT support. Posts are written in Vietnamese.',
+    roadmap: 'System Administration course, 80 sessions. Status is updated after each module.',
+  },
+}[lang];
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString(lang === 'vi' ? 'vi-VN' : 'en-GB', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+
+const { email, linkedin, github } = profile.contact;
+const handle = (url: string) => url.split('/').filter(Boolean).at(-1);
+---
+
+<Base
+  lang={lang}
+  title={`${profile.name[lang]} | IT Helpdesk, System Admin`}
+  description={profile.intro[lang]}
+  alternates={{ vi: homePath('vi'), en: homePath('en') }}
+>
+  <div class="home">
+    <section id="about">
+      <p class="whoami"><b>nam@danang:~$</b> whoami</p>
+      <h1>{profile.name[lang]}</h1>
+      <p>{profile.intro[lang]}</p>
+      <p class="muted">{profile.location[lang]}</p>
+    </section>
+
+    <section id="experience">
+      <CommandHeading command="experience" />
+      <div class="rows">
+        {
+          profile.jobs.map((job) => (
+            <div class="job">
+              <span class="muted">{job.period[lang]}</span>
+              <div>
+                <strong>{job.company}</strong>
+                <br />
+                <span class="muted">{job.role}</span>
+                <ul>
+                  {job.highlights.map((highlight) => (
+                    <li>{highlight[lang]}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ))
+        }
+        <div class="job">
+          <span class="muted">{profile.education.period}</span>
+          <div>
+            <strong>{profile.education.school[lang]}</strong>
+            <br />
+            <span class="muted">{profile.education.degree[lang]}</span>
+          </div>
+        </div>
+        <div class="job">
+          <span class="muted">{t.certificates}</span>
+          <div>{profile.certificates.join(', ')}</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="labs">
+      <CommandHeading command="labs --list" />
+      <div class="rows">
+        {
+          labs.map((lab) => (
+            <a class="row" href={labPath(lab.id)}>
+              <span class="muted">{lab.id}</span>
+              <span class="what">
+                <strong>{lab.data.title[lang]}</strong>
+                <small>{lab.data.summary[lang]}</small>
+              </span>
+              <StatusLabel status={lab.data.status} lang={lang} />
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <section id="blog">
+      <CommandHeading command="blog --todo" />
+      <p class="muted">{t.blog}</p>
+      <div class="rows">
+        {
+          posts.map((post) =>
+            post.data.status === 'published' ? (
+              <div class="post">
+                <span class="muted" aria-hidden="true">
+                  [x]
+                </span>
+                <a href={postPath(post.id)} hreflang="vi">
+                  {post.data.title[lang]}
+                </a>
+                <time class="muted" datetime={post.data.publishedAt!.toISOString().slice(0, 10)}>
+                  {formatDate(post.data.publishedAt!)}
+                </time>
+              </div>
+            ) : (
+              <div class="post">
+                <span class="muted" aria-hidden="true">
+                  [ ]
+                </span>
+                <span>{post.data.title[lang]}</span>
+                <StatusLabel status="todo" lang={lang} />
+              </div>
+            ),
+          )
+        }
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <CommandHeading command="roadmap" />
+      <p class="muted">{t.roadmap}</p>
+      <div class="rows">
+        {
+          roadmap.map((module) => (
+            <div class="row">
+              <span class="muted">{module.sessions}</span>
+              <span class="what">
+                <strong>{module.title[lang]}</strong>
+                <small>{module.summary[lang]}</small>
+              </span>
+              <StatusLabel status={module.status} lang={lang} />
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section id="contact">
+      <CommandHeading command="contact" />
+      <dl>
+        <dt>Email</dt>
+        <dd><a href={`mailto:${email}`}>{email}</a></dd>
+        <dt>LinkedIn</dt>
+        <dd><a href={linkedin} target="_blank" rel="noopener">{handle(linkedin)}</a></dd>
+        <dt>GitHub</dt>
+        <dd><a href={github} target="_blank" rel="noopener">{handle(github)}</a></dd>
+      </dl>
+    </section>
+  </div>
+</Base>
+
+<style>
+  /* Cộng với padding của main để thanh lệnh cố định không che nội dung cuối trang. */
+  .home {
+    padding-bottom: 148px;
+  }
+
+  section {
+    margin-bottom: 52px;
+  }
+
+  .whoami {
+    max-width: none;
+    margin: 0 0 10px;
+  }
+
+  .whoami b {
+    color: var(--accent);
+    font-weight: 400;
+  }
+
+  .rows {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .row,
+  .job,
+  .post {
+    border-top: 1px solid var(--line);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr) 130px;
+    align-items: baseline;
+    gap: 16px;
+    padding: 13px 12px;
+  }
+
+  a.row {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  a.row:hover {
+    background: var(--raise);
+  }
+
+  a.row strong {
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 5px;
+  }
+
+  small {
+    display: block;
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+
+  .job {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px 12px;
+  }
+
+  ul {
+    max-width: 66ch;
+    margin: 8px 0 0;
+    padding-left: 20px;
+  }
+
+  li {
+    margin-bottom: 6px;
+  }
+
+  .post {
+    display: flex;
+    gap: 16px;
+    padding: 10px 12px;
+  }
+
+  .post > :last-child {
+    margin-left: auto;
+  }
+
+  time {
+    font-size: 15px;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 8px 16px;
+    margin: 0;
+  }
+
+  dt {
+    color: var(--muted);
+  }
+
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 680px) {
+    .row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 4px 12px;
+      padding: 14px 4px;
+    }
+
+    .what {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+
+    .job {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+      padding: 14px 4px;
+    }
+
+    dl {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+
+    dd {
+      margin-bottom: 10px;
+    }
+  }
+</style>

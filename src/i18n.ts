@@ -26,7 +26,7 @@ export const ui = {
       planned: 'Sắp làm',
       upcoming: 'Sắp học',
       learning: 'Đang học',
-      done: 'Hoàn thành',
+      done: 'Xong',
       todo: 'todo',
       published: 'Đã đăng',
     },
