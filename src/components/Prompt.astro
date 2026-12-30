@@ -98,6 +98,11 @@ const targets = [
     caret-color: var(--accent);
   }
 
+  /* Thanh lệnh sát đáy màn hình, viền cách 3px như chỗ khác sẽ bị cắt. */
+  input:focus-visible {
+    outline-offset: 1px;
+  }
+
   input::placeholder {
     color: var(--muted);
     opacity: 1;

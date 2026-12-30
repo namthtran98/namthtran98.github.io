@@ -21,6 +21,13 @@ html {
   scroll-padding-top: 84px;
 }
 
+/* Màn hình hẹp: menu xuống hai hàng nên cao hơn. */
+@media (max-width: 720px) {
+  html {
+    scroll-padding-top: 116px;
+  }
+}
+
 body {
   margin: 0;
   background: var(--bg);

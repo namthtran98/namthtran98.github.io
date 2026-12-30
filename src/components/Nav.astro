@@ -32,6 +32,7 @@ const switchText = ui[alternates ? lang : 'vi'];
       href={alternates?.[switchLang] ?? homePath(switchLang)}
       hreflang={switchLang}
       aria-label={switchText.switchAria}
+      lang={switchLang}
     >
       {switchText.switchLabel}
     </a>
@@ -60,6 +61,7 @@ const switchText = ui[alternates ? lang : 'vi'];
       const toggle = nav.querySelector<HTMLAnchorElement>('.lang')!;
       toggle.href = homePath(other);
       toggle.hreflang = other;
+      toggle.lang = other;
       toggle.textContent = ui[seen].switchLabel;
       toggle.setAttribute('aria-label', ui[seen].switchAria);
     } catch {}
