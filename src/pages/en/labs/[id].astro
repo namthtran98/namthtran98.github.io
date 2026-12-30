@@ -1,0 +1,14 @@
+---
+import LabPage from '../../../components/LabPage.astro';
+import { getLabs, type Lab } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  return (await getLabs()).map((lab) => ({ params: { id: lab.id }, props: { lab } }));
+}
+
+interface Props {
+  lab: Lab;
+}
+---
+
+<LabPage lab={Astro.props.lab} lang="en" />

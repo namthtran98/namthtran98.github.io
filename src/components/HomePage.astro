@@ -107,7 +107,7 @@ const handle = (url: string) => url.split('/').filter(Boolean).at(-1);
     <div class="rows">
       {
         labs.map((lab) => (
-          <a class="row" href={labPath(lab.id)}>
+          <a class="row" href={labPath(lab.id, lang)}>
             <span class="muted">{lab.id}</span>
             <span class="what">
               <strong>{lab.data.title[lang]}</strong>

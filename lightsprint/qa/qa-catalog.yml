@@ -45,16 +45,23 @@ tests:
       - kind: action
         title: Open the lab PC and Windows troubleshooting
         substeps:
-          - { kind: check, title: "The page /labs/lab-01/ opens with the lab title" }
+          - { kind: check, title: "The page /en/labs/lab-01/ opens with the lab title" }
           - { kind: check, title: "Evidence shows No evidence yet" }
       - kind: action
         title: Select cd ..
         substeps:
           - { kind: check, title: "The labs section of the English home page is in view" }
       - kind: action
+        title: Open the same lab from the Vietnamese home page
+        substeps:
+          - { kind: check, title: "The title, headings, status, scenario and list are in Vietnamese" }
+          - { kind: check, title: "The language button opens the same lab in the other language" }
+          - { kind: check, title: "cd .. opens the labs section of the Vietnamese home page" }
+      - kind: action
         title: Open the home page with JavaScript off
         substeps:
           - { kind: check, title: "The name, a job and a lab are visible" }
+          - { kind: check, title: "cd .. on the English lab page opens the English home page" }
       - kind: action
         title: Open the home page at a width of 360px
         substeps:
@@ -92,7 +99,11 @@ tests:
       - kind: action
         title: Type open lab-01
         substeps:
-          - { kind: check, title: "The lab page opens" }
+          - { kind: check, title: "The Vietnamese lab page opens" }
+      - kind: action
+        title: Type lang on the lab page
+        substeps:
+          - { kind: check, title: "The same lab opens in the other language" }
       - kind: action
         title: Type cd ..
         substeps:
@@ -121,6 +132,14 @@ tests:
         title: Type clear
         substeps:
           - { kind: check, title: "The output is empty" }
+      - kind: action
+        title: Type open lab-01 and cd .. after the English home page
+        substeps:
+          - { kind: check, title: "The English lab page opens, then the English labs section" }
+      - kind: action
+        title: Type open lab-01 on the 404 page
+        substeps:
+          - { kind: check, title: "The lab opens in the language that the visitor saw last" }
       - kind: action
         title: Open the home page with JavaScript off and select contact
         substeps:

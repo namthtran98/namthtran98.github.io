@@ -14,8 +14,8 @@ const labs = defineCollection({
       title: localized,
       summary: localized,
       status: z.enum(['planned', 'learning', 'done']),
-      scenario: text,
-      covers: z.array(text).min(1),
+      scenario: localized,
+      covers: z.array(localized).min(1),
       /** Ghi dạng 2026-01-31, không có dấu nháy. */
       completedAt: z.date().optional(),
     })

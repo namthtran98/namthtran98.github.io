@@ -101,7 +101,8 @@ test('@smoke khách đọc hồ sơ, đổi sang tiếng Anh, mở lab rồi qua
 
   await test.step(`7. Mở lab "${LAB}"`, async () => {
     await section('labs').getByRole('link', { name: LAB }).click();
-    await expect(page).toHaveURL('/labs/lab-01/');
+    await expect(page).toHaveURL('/en/labs/lab-01/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(h1).toHaveText(LAB);
   });
 
@@ -117,7 +118,38 @@ test('@smoke khách đọc hồ sơ, đổi sang tiếng Anh, mở lab rồi qua
     await expect(section('labs').getByRole('heading')).toBeInViewport();
   });
 
-  await test.step('10. Tắt JavaScript: tên, kinh nghiệm và lab vẫn hiện', async () => {
+  await test.step('10. Lab mở từ "/" hiện tiếng Việt, nút đổi ngôn ngữ giữ nguyên lab', async () => {
+    const menu = page.getByRole('navigation', { name: 'Menu' });
+    // Chờ trang tải xong trước khi rời đi, để không có request bị hủy giữa chừng.
+    await page.waitForLoadState('load');
+    await page.goto('/');
+    await section('labs').getByRole('link', { name: 'Sửa lỗi máy tính và Windows' }).click();
+    await expect(page).toHaveURL('/labs/lab-01/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'vi');
+    await expect(page).toHaveTitle('Sửa lỗi máy tính và Windows | Trần Thanh Nam');
+    await expect(h1).toHaveText('Sửa lỗi máy tính và Windows');
+    await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Tình huống', 'Nội dung thực hành', 'Bằng chứng']);
+    await expect(page.getByText('Đang học', { exact: true })).toBeVisible();
+    await expect(page.getByText('Nhân viên văn phòng báo máy tính chạy chậm')).toBeVisible();
+    await expect(page.getByText('Ghi lại triệu chứng và đặt đúng câu hỏi')).toBeVisible();
+    await expect(page.getByText('Chưa có bằng chứng')).toBeVisible();
+    await page.waitForLoadState('load');
+
+    await menu.getByRole('link', { name: 'Switch to English' }).click();
+    await expect(page).toHaveURL('/en/labs/lab-01/');
+    await expect(h1).toHaveText(LAB);
+    await page.waitForLoadState('load');
+
+    await menu.getByRole('link', { name: 'Chuyển sang tiếng Việt' }).click();
+    await expect(page).toHaveURL('/labs/lab-01/');
+    await page.waitForLoadState('load');
+
+    await page.getByRole('link', { name: 'cd ..' }).click();
+    await expect(page).toHaveURL('/#labs');
+    await page.waitForLoadState('load');
+  });
+
+  await test.step('11. Tắt JavaScript: tên, kinh nghiệm và lab vẫn hiện, "cd .." giữ ngôn ngữ', async () => {
     const noJs = await browser.newContext({
       baseURL,
       viewport: size,
@@ -135,13 +167,18 @@ test('@smoke khách đọc hồ sơ, đổi sang tiếng Anh, mở lab rồi qua
       const lab = plain.getByRole('link', { name: 'Sửa lỗi máy tính và Windows' });
       await lab.scrollIntoViewIfNeeded();
       await expect(lab).toBeVisible();
+
+      await plain.goto('/en/labs/lab-01/');
+      await plain.getByRole('link', { name: 'cd ..' }).click();
+      await expect(plain).toHaveURL('/en/#labs');
+      await plain.waitForLoadState('load');
     } finally {
       await noJs.close();
       await testInfo.attach('no-js-video', { path: await plain.video()!.path(), contentType: 'video/webm' });
     }
   });
 
-  await test.step('11. Rộng 360px không cuộn ngang', async () => {
+  await test.step('12. Rộng 360px không cuộn ngang', async () => {
     await page.setViewportSize({ width: 360, height: size.height });
     await page.goto('/');
     await expect(h1).toBeVisible();
@@ -152,7 +189,7 @@ test('@smoke khách đọc hồ sơ, đổi sang tiếng Anh, mở lab rồi qua
     await expect(section('contact')).toBeInViewport();
   });
 
-  await test.step('12. Không có request ngoài origin, không có request lỗi', async () => {
+  await test.step('13. Không có request ngoài origin, không có request lỗi', async () => {
     expect(requests.length).toBeGreaterThan(0);
     const external = requests.filter((url) => !url.startsWith('data:') && new URL(url).origin !== origin);
     expect(external).toEqual([]);

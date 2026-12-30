@@ -11,7 +11,7 @@ Follow the QA golden rules in /qa-catalog.
 - Repos: namthtran98-github-io (holds this file). Other repos of the stack are other products.
 - Include: the static portfolio site, on a 1280×800 desktop and a 390×844 phone. Source: task NAMSWO-66.
 - Exclude: none
-- Priorities: the pages `/`, `/en/`, the three lab pages and the 404 page. Source: task NAMSWO-66.
+- Priorities: the pages `/`, `/en/`, the three lab pages in both languages and the 404 page. Source: task NAMSWO-66.
 
 ## Harness
 
@@ -136,9 +136,9 @@ None found. Searched: `src/` and `astro.config.mjs` for `NODE_ENV`, `process.env
 
 ### Labs
 
-- Entry points: `/labs/<id>/`, `src/pages/labs/[id].astro`
+- Entry points: `/labs/<id>/`, `/en/labs/<id>/`, `src/pages/labs/[id].astro`, `src/pages/en/labs/[id].astro`
 - Roles: Visitor
-- Notes: lab pages are English only.
+- Notes: one component renders both languages, `src/components/LabPage.astro`. Both pages share the Markdown body.
 
 ### Blog
 
@@ -175,7 +175,7 @@ None found. Searched: `src/` and `astro.config.mjs` for `NODE_ENV`, `process.env
 - Symptom: a context from `browser.newContext()` records no video.
 - Cause: the `video` option applies to the fixture context only.
 - Action: set `recordVideo` on the context.
-- Evidence: `e2e/tests/terminal-prompt.spec.ts:125`
+- Evidence: `e2e/tests/terminal-prompt.spec.ts:153`
 - Source: task NAMSWO-64 and NAMSWO-65, 2026-12-30
 
 ### Output clears after navigation
