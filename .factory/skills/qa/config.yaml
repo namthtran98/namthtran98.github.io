@@ -1,0 +1,77 @@
+{
+  "project": "Portfolio",
+  "platform": "github",
+  "default_target": "local_preview",
+  "environments": {
+    "local_preview": {
+      "url": "http://127.0.0.1:4341",
+      "allowed_browser_domains": [
+        "127.0.0.1"
+      ],
+      "restrictions": [
+        "Chỉ test bản build của checkout hiện tại.",
+        "Không dùng production, tài khoản thật, PII hoặc tích hợp ngoài."
+      ]
+    }
+  },
+  "auth": {
+    "method": "none"
+  },
+  "personas": [
+    {
+      "name": "guest"
+    }
+  ],
+  "apps": {
+    "web": {
+      "skill": "qa-web",
+      "test_tool": "agent-browser",
+      "path_patterns": [
+        "src/**",
+        "public/**",
+        "astro.config.mjs",
+        "package.json",
+        "package-lock.json",
+        "tsconfig.json"
+      ],
+      "build_command": "ASTRO_TELEMETRY_DISABLED=1 npm run build",
+      "start_command": "ASTRO_TELEMETRY_DISABLED=1 ASTRO_PREVIEW_BACKGROUND=0 npm run preview -- --host 127.0.0.1 --port 4341",
+      "readiness_path": "/"
+    }
+  },
+  "smoke": {
+    "app": "web",
+    "flow": "lab-language-return"
+  },
+  "feature_flags": {
+    "provider": "none"
+  },
+  "integrations": {
+    "policy": "never_follow_external_links"
+  },
+  "cleanup": {
+    "strategy": "stop_owned_preview_and_browser",
+    "auto_cleanup": true
+  },
+  "imagemagick": true,
+  "video_evidence": false,
+  "droid_control": {
+    "plugin": "droid-control@factory-plugins",
+    "compose": false
+  },
+  "ci": {
+    "provider": "github_actions",
+    "approach": "factory_qa",
+    "requested": true,
+    "status": "dormant_prerequisites_unverified",
+    "mode": "manual_trusted_dispatch_draft",
+    "review_approval": "human_each_exact_run_and_sha",
+    "reporting": "one_bot_sticky_comment_per_pr",
+    "required_check": "eventual_pr_head_check_not_configured",
+    "environment": "factory-qa-approval",
+    "secret_reference": "FACTORY_QA_API_KEY",
+    "fork_secrets": false,
+    "automatic_writes": false
+  },
+  "failure_learning": "open_pr"
+}
