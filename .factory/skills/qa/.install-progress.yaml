@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "project": "Portfolio",
+  "categories": {
+    "target": {
+      "answer": "local_preview",
+      "status": "confirmed"
+    },
+    "personas": {
+      "answer": [
+        "guest"
+      ],
+      "status": "confirmed"
+    },
+    "critical_flows": {
+      "answer": [
+        "lab-language-return"
+      ],
+      "status": "confirmed"
+    },
+    "external_services": {
+      "answer": "never_follow_external_links",
+      "status": "confirmed"
+    },
+    "cleanup": {
+      "answer": "stop_owned_preview_and_browser",
+      "status": "confirmed"
+    },
+    "imagemagick": {
+      "answer": true,
+      "status": "detected"
+    },
+    "ci": {
+      "provider": "github_actions",
+      "approach": "factory_qa",
+      "requested": true,
+      "status": "dormant_prerequisites_unverified",
+      "mode": "manual_trusted_dispatch_draft",
+      "review_approval": "human_each_exact_run_and_sha",
+      "reporting": "one_bot_sticky_comment_per_pr",
+      "required_check": "eventual_pr_head_check_not_configured",
+      "environment": "factory-qa-approval",
+      "secret_reference": "FACTORY_QA_API_KEY",
+      "fork_secrets": false,
+      "automatic_writes": false
+    },
+    "video_evidence": {
+      "answer": false,
+      "status": "confirmed"
+    },
+    "failure_learning": {
+      "answer": "open_pr",
+      "status": "confirmed",
+      "scope": "prepare_proposal_only"
+    }
+  }
+}
