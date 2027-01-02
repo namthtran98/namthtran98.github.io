@@ -1,13 +1,14 @@
 export type Lang = 'vi' | 'en';
 export type Text = Record<Lang, string>;
 
-export const sections = ['about', 'experience', 'labs', 'blog', 'roadmap', 'contact'] as const;
+export const sections = ['about', 'experience', 'projects', 'labs', 'blog', 'roadmap', 'contact'] as const;
 export type Section = (typeof sections)[number];
 
 // Tên mục là "lệnh" nên giống nhau ở cả hai ngôn ngữ.
 const nav: Record<Section, string> = {
   about: 'about',
   experience: 'experience',
+  projects: 'projects',
   labs: 'labs',
   blog: 'blog',
   roadmap: 'roadmap',

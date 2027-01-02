@@ -1,0 +1,13 @@
+.back {
+  display: inline-block;
+  margin-bottom: 28px;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.back:hover {
+  background: var(--raise);
+}

@@ -1,0 +1,13 @@
+.status {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.learning {
+  color: var(--now);
+}
+
+.done,
+.published {
+  color: var(--done);
+}

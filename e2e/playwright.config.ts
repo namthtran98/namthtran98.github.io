@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// Cổng riêng, để không đụng máy chủ dev ở 4321 và e2e của enghub ở 4329.
+// Cổng riêng, để không đụng máy chủ dev ở 4321 và e2e của repo khác ở 4329.
 const baseURL = 'http://127.0.0.1:4341';
 
 export default defineConfig({
@@ -23,8 +23,6 @@ export default defineConfig({
   webServer: {
     command: 'npm run build && npm run preview -- --host 127.0.0.1 --port 4341',
     cwd: '..',
-    // ASTRO_PREVIEW_BACKGROUND=0: Astro tự chạy nền khi thấy AI agent, làm Playwright tưởng máy chủ đã tắt.
-    env: { ASTRO_PREVIEW_BACKGROUND: '0' },
     url: baseURL,
     // Luôn build lại: máy chủ có sẵn có thể phục vụ bản cũ.
     reuseExistingServer: false,
