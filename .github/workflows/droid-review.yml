@@ -24,10 +24,50 @@ jobs:
         uses: actions/checkout@v5
         with:
           fetch-depth: 1
+      - name: Write Droid gateway settings
+        # Droid CLI đọc customModels ở ~/.factory/settings.json, còn input
+        # `settings` của droid-action chỉ ghi ~/.factory/droid/settings.json,
+        # nên phải ghi sẵn tệp này thì model tuỳ biến mới được nhận. Khoá ghi
+        # thẳng vào tệp quyền 600 thay vì để trong env, vì lượt validator của
+        # action chạy `env -i` không mang AI_GATEWAY_API_KEY. Secret trống thì
+        # không ghi gì và review giữ model Factory theo review_depth.
+        env:
+          AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
+        run: |
+          if [ -z "${AI_GATEWAY_API_KEY:-}" ]; then
+            echo "AI_GATEWAY_API_KEY trống: review dùng model Factory theo review_depth."
+            exit 0
+          fi
+          umask 077
+          mkdir -p "$HOME/.factory"
+          cat > "$HOME/.factory/settings.json" <<JSON
+          {
+            "customModels": [
+              {
+                "id": "custom:vercel-gateway",
+                "model": "deepseek/deepseek-v4.1-flash-1214",
+                "displayName": "Vercel AI Gateway",
+                "baseUrl": "https://ai-gateway.vercel.sh/v1",
+                "apiKey": "${AI_GATEWAY_API_KEY}",
+                "provider": "generic-chat-completion-api",
+                "maxContextLimit": 700000,
+                "maxOutputTokens": 32768
+              }
+            ]
+          }
+          JSON
+
       - name: Run Droid Auto Review
         uses: Factory-AI/droid-action@main
+        # Review chạy model qua Vercel AI Gateway (BYOK) khi repo có secret
+        # AI_GATEWAY_API_KEY, nên không tiêu hạn mức Droid Core. Secret trống
+        # thì review_model để trống và action quay về preset của review_depth
+        # như trước; security review dùng chung review_model. Secret không nằm
+        # trong env của bước này, nhưng tệp settings quyền 600 mà agent đọc
+        # được vẫn chứa khoá; PR từ fork không nhận secret.
         with:
           factory_api_key: ${{ secrets.FACTORY_API_KEY }}
+          review_model: "${{ secrets.AI_GATEWAY_API_KEY != '' && 'custom:vercel-gateway' || '' }}"
           automatic_review: true
           automatic_security_review: true
           allowed_bots: factory-droid
