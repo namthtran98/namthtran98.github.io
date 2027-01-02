@@ -1,0 +1,89 @@
+/* --dock-height chỉ có khi script chạy, nên không có JavaScript thì không chừa chỗ. */
+:global(html) {
+  scroll-padding-bottom: var(--dock-height, 0px);
+}
+
+:global(body) {
+  padding-bottom: var(--dock-height, 0px);
+}
+
+.dock {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 2;
+  background: var(--raise);
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.dock form,
+.dock output {
+  max-width: 1080px;
+  margin: auto;
+  padding: 0 24px;
+}
+
+.dock form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+}
+
+.dock label {
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.dock .name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.dock input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 4px;
+  background: none;
+  border: 0;
+  color: var(--text);
+  font: inherit;
+  caret-color: var(--accent);
+}
+
+/* Thanh lệnh sát đáy màn hình, viền cách 3px như chỗ khác sẽ bị cắt. */
+.dock input:focus-visible {
+  outline-offset: 1px;
+}
+
+.dock input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.dock output {
+  display: block;
+  max-height: 40vh;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  font-size: 15px;
+}
+
+.dock output:not(:empty) {
+  padding-top: 12px;
+}
+
+@media (max-width: 680px) {
+  .dock form,
+  .dock output {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .host {
+    display: none;
+  }
+}

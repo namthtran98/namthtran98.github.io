@@ -1,0 +1,12 @@
+.cmd {
+  margin: 0 0 10px;
+}
+
+.cmd b {
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.title {
+  font-size: clamp(26px, 4vw, 36px);
+}

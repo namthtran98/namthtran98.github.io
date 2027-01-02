@@ -24,9 +24,13 @@ test('@smoke khách đọc hồ sơ, đổi sang tiếng Anh, mở lab rồi qua
   const origin = new URL(baseURL!).origin;
   const requests: string[] = [];
   const failures: string[] = [];
-  const watch = (target: BrowserContext) => {
+  const watch = (target: BrowserContext, { scriptsOff = false } = {}) => {
     target.on('request', (request) => requests.push(request.url()));
-    target.on('requestfailed', (request) => failures.push(`${request.failure()?.errorText} ${request.url()}`));
+    target.on('requestfailed', (request) => {
+      // Tắt JavaScript thì trình duyệt chặn các gói JS của Next.js; đó là điều mong đợi.
+      if (scriptsOff && request.resourceType() === 'script' && request.failure()?.errorText === 'csp') return;
+      failures.push(`${request.failure()?.errorText} ${request.url()}`);
+    });
     target.on('response', (response) => {
       if (response.status() >= 400) failures.push(`${response.status()} ${response.url()}`);
     });
@@ -156,7 +160,7 @@ test('@smoke khách đọc hồ sơ, đổi sang tiếng Anh, mở lab rồi qua
       javaScriptEnabled: false,
       recordVideo: { dir: testInfo.outputPath('no-js'), size },
     });
-    watch(noJs);
+    watch(noJs, { scriptsOff: true });
     const plain = await noJs.newPage();
     try {
       await plain.goto('/');

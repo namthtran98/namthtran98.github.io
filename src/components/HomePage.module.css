@@ -1,0 +1,186 @@
+.section {
+  margin-bottom: 52px;
+}
+
+:global(#about) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px 40px;
+}
+
+.portrait {
+  display: block;
+  border: 1px solid var(--line);
+}
+
+.whoami {
+  max-width: none;
+  margin: 0 0 10px;
+}
+
+.whoami b {
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.rows {
+  border-bottom: 1px solid var(--line);
+}
+
+.row,
+.job,
+.post {
+  border-top: 1px solid var(--line);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) 130px;
+  align-items: baseline;
+  gap: 16px;
+  padding: 13px 12px;
+}
+
+/* Cột đầu chứa id project dài hơn id lab, cần chỗ rộng hơn một chút. */
+:global(#projects) .row {
+  grid-template-columns: 116px minmax(0, 1fr) 130px;
+}
+
+:global(#projects) .row > :global(.muted) {
+  white-space: nowrap;
+}
+
+a.row {
+  color: var(--text);
+  text-decoration: none;
+}
+
+a.row:hover {
+  background: var(--raise);
+}
+
+a.row strong {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 5px;
+}
+
+.name {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.name strong {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 5px;
+}
+
+.name:hover strong {
+  text-decoration-color: var(--text);
+}
+
+.rows .stack {
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  font-size: 15px;
+}
+
+.rows small {
+  display: block;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.job {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px 12px;
+}
+
+.job ul {
+  max-width: 66ch;
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.job li {
+  margin-bottom: 6px;
+}
+
+.post {
+  display: flex;
+  gap: 16px;
+  padding: 10px 12px;
+}
+
+.post > [aria-hidden] {
+  white-space: nowrap;
+}
+
+.post > :last-child {
+  margin-left: auto;
+}
+
+.post time {
+  font-size: 15px;
+}
+
+:global(#contact) dl {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 8px 16px;
+  margin: 0;
+}
+
+:global(#contact) dt {
+  color: var(--muted);
+}
+
+:global(#contact) dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 680px) {
+  :global(#about) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .row,
+  :global(#projects) .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    padding: 14px 4px;
+  }
+
+  .what {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .job {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 14px 4px;
+  }
+
+  :global(#contact) dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  :global(#contact) dd {
+    margin-bottom: 10px;
+  }
+}

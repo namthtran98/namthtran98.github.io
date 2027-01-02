@@ -1,0 +1,24 @@
+.cmd {
+  margin: 0 0 10px;
+}
+
+.cmd b {
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.title {
+  font-size: clamp(26px, 4vw, 36px);
+}
+
+.sectionTitle {
+  margin: 28px 0 6px;
+  font-size: 17px;
+}
+
+.empty {
+  padding: 20px;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  color: var(--muted);
+}

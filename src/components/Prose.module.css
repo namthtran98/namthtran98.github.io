@@ -1,0 +1,37 @@
+.prose img {
+  max-width: 100%;
+  height: auto;
+}
+
+.prose table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 0 14px;
+  overflow-x: auto;
+  border-collapse: collapse;
+  overflow-wrap: normal;
+}
+
+.prose :is(th, td) {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose pre {
+  max-width: 100%;
+  margin: 0 0 14px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  /* Trình tô màu mã nguồn gắn màu nền bằng style inline. */
+  background: var(--raise) !important;
+  overflow-wrap: normal;
+}
+
+.prose code {
+  font-family: inherit;
+}
