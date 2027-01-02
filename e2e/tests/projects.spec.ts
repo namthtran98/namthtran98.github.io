@@ -10,7 +10,7 @@ test.use({
 
 const PROJECTS = [
   { id: 'gplx-2027', name: 'GPLX 2027', live: 'https://gplx.namtran.tech/' },
-  { id: 'enghub', name: 'EngHub', live: 'https://enghub.io.vn/' },
+  { id: 'enghub', name: 'EngHub', live: 'https://enghub.namtran.tech/' },
   { id: 'luyen-istqb', name: 'Luyện ISTQB', live: 'https://luyen-istqb.vercel.app/' },
 ];
 

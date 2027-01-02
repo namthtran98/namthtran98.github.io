@@ -163,8 +163,8 @@ export const projects: Project[] = [
         en: '11 Kyna English courses are live, with a CEFR, Cambridge, IELTS and TOEIC equivalence table.',
       },
       {
-        vi: 'Bản production chạy ở enghub.io.vn, deploy qua Vercel.',
-        en: 'Production runs at enghub.io.vn, deployed on Vercel.',
+        vi: 'Bản production chạy ở enghub.namtran.tech, deploy qua Vercel.',
+        en: 'Production runs at enghub.namtran.tech, deployed on Vercel.',
       },
       {
         vi: '7 tệp spec Playwright phủ luồng phụ huynh, schema khoá học, SEO và trang liên hệ.',
@@ -199,7 +199,7 @@ export const projects: Project[] = [
       {
         short: { vi: 'live ↗', en: 'live ↗' },
         label: { vi: 'Trang đang chạy', en: 'The live site' },
-        href: 'https://enghub.io.vn/',
+        href: 'https://enghub.namtran.tech/',
       },
       privateRepo('namthtran98/enghub'),
     ],
@@ -237,8 +237,8 @@ export const projects: Project[] = [
     ],
     results: [
       {
-        vi: 'Bản production chạy ở luyen-istqb.vercel.app; trang chủ và màn nhập mã mời đã lên.',
-        en: 'Production runs at luyen-istqb.vercel.app; the home page and invite-code screen are live.',
+        vi: 'Bản production chạy ở luyen-istqb.vercel.app: trang chủ và màn nhập mã mời đã lên, phần API còn trong đợt chuyển dữ liệu sang Turso.',
+        en: 'Production runs at luyen-istqb.vercel.app: the home page and invite-code screen are live, and the API is still part of the move to Turso.',
       },
       {
         vi: 'Đang chuyển hạ tầng sang Vercel + Turso: đã có điểm vào Vercel, script áp migration và chép dữ liệu từ D1, kèm bước đối chiếu số dòng hai bên.',
