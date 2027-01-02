@@ -1,6 +1,6 @@
 # namthtran98.github.io
 
-Trang portfolio của Nam, xây bằng Astro. Trang chạy tại https://namthtran98.github.io/.
+Trang portfolio của Nam, xây bằng Astro. Trang chạy tại https://namtran.tech/.
 
 ## Chạy trên máy
 
