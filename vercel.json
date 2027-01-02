@@ -1,0 +1,24 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "gplx.namtran.tech" }],
+      "destination": "https://gplx.namtran.tech/gplx-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/gplx-2027/:path*",
+      "has": [{ "type": "host", "value": "namtran.tech" }],
+      "destination": "https://gplx.namtran.tech/:path*",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/:path((?!gplx-2027/).*)",
+      "has": [{ "type": "host", "value": "gplx.namtran.tech" }],
+      "destination": "/gplx-2027/:path*"
+    }
+  ]
+}
