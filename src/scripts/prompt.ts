@@ -5,7 +5,7 @@ const messages = {
   vi: {
     label: 'Nhập lệnh',
     help: {
-      open: 'mở một lab hoặc bài viết',
+      open: 'mở một project, lab hoặc bài viết',
       back: 'về danh sách',
       cv: 'tải CV',
       lang: 'đổi ngôn ngữ',
@@ -17,7 +17,7 @@ const messages = {
   en: {
     label: 'Command line',
     help: {
-      open: 'open a lab or a post',
+      open: 'open a project, a lab or a post',
       back: 'back to the list',
       cv: 'download the CV',
       lang: 'switch language',

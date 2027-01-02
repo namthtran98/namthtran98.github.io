@@ -61,6 +61,21 @@ Mỗi lab có hai trang: `/labs/<id>/` (tiếng Việt) và `/en/labs/<id>/` (ti
 
 Phần thân Markdown là bằng chứng của lab, dùng chung cho cả hai trang. Khi `status: done`, bắt buộc phải có phần thân.
 
+## Thêm project
+
+Mở `src/data/projects.ts` và thêm một mục vào mảng `projects`. Mỗi project có:
+
+- `id`: dùng làm đường dẫn, ví dụ `enghub` thành `/projects/enghub/` và `/en/projects/enghub/`.
+- `name`, `tagline`, `period`, `problem`: object có `vi` và `en`.
+- `built`, `results`: danh sách gạch đầu dòng, mỗi mục là object có `vi` và `en`.
+- `stack`: danh sách chữ, giống nhau ở cả hai ngôn ngữ.
+- `shots`: ảnh chụp thật của sản phẩm, mỗi ảnh có `image`, `alt` và `caption` song ngữ.
+- `links`: `short` cho dòng ở trang chủ, `label` cho trang chi tiết, kèm `href` khi có địa chỉ công khai. Kho mã còn riêng tư thì bỏ `href` và ghi lý do ở `note` để không tạo link chết.
+
+Ảnh đặt trong `src/assets/projects/` để Astro tự tối ưu. Dùng ảnh thật của sản phẩm: ảnh trình duyệt cho web, ảnh từ máy thật cho app di động; không dựng mockup.
+
+Project tự hiện ở mục `projects` của trang chủ, ở menu và ở thanh lệnh (`open <id>`).
+
 ## Đổi trạng thái học phần
 
 Sửa `status` trong `src/data/roadmap.ts`. Các giá trị hợp lệ:

@@ -2,11 +2,12 @@
 import { Image } from 'astro:assets';
 import portrait from '../assets/nam-tran.png';
 import { profile } from '../data/profile';
+import { projects } from '../data/projects';
 import { roadmap } from '../data/roadmap';
 import type { Lang } from '../i18n';
 import Base from '../layouts/Base.astro';
 import { getLabs, getPosts } from '../lib/content';
-import { homePath, labPath, postPath } from '../lib/paths';
+import { homePath, labPath, postPath, projectPath } from '../lib/paths';
 import CommandHeading from './CommandHeading.astro';
 import StatusLabel from './StatusLabel.astro';
 
@@ -99,6 +100,37 @@ const handle = (url: string) => url.split('/').filter(Boolean).at(-1);
         <span class="muted">{t.certificates}</span>
         <div>{profile.certificates.join(', ')}</div>
       </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <CommandHeading command="projects --list" />
+    <div class="rows">
+      {
+        projects.map((project) => (
+          <div class="row">
+            <span class="muted">{project.id}</span>
+            <span class="what">
+              <a class="name" href={projectPath(project.id, lang)}>
+                <strong>{project.name[lang]}</strong>
+              </a>
+              <small>{project.tagline[lang]}</small>
+              <small class="stack">{project.stack.join(' · ')}</small>
+            </span>
+            <span class="links">
+              {project.links.map((link) =>
+                link.href ? (
+                  <a href={link.href} target="_blank" rel="noopener">
+                    {link.short[lang]}
+                  </a>
+                ) : (
+                  <span class="muted">{link.short[lang]}</span>
+                ),
+              )}
+            </span>
+          </div>
+        ))
+      }
     </div>
   </section>
 
@@ -229,6 +261,15 @@ const handle = (url: string) => url.split('/').filter(Boolean).at(-1);
     padding: 13px 12px;
   }
 
+  /* Cột đầu chứa id project dài hơn id lab, cần chỗ rộng hơn một chút. */
+  #projects .row {
+    grid-template-columns: 116px minmax(0, 1fr) 130px;
+  }
+
+  #projects .row > .muted {
+    white-space: nowrap;
+  }
+
   a.row {
     color: var(--text);
     text-decoration: none;
@@ -242,6 +283,34 @@ const handle = (url: string) => url.split('/').filter(Boolean).at(-1);
     text-decoration: underline;
     text-decoration-color: var(--line);
     text-underline-offset: 5px;
+  }
+
+  .name {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .name strong {
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 5px;
+  }
+
+  .name:hover strong {
+    text-decoration-color: var(--text);
+  }
+
+  .stack {
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+
+  .links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    font-size: 15px;
   }
 
   small {
@@ -307,7 +376,8 @@ const handle = (url: string) => url.split('/').filter(Boolean).at(-1);
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .row {
+    .row,
+    #projects .row {
       grid-template-columns: minmax(0, 1fr) auto;
       gap: 4px 12px;
       padding: 14px 4px;

@@ -1,8 +1,9 @@
 ---
 import type { Lang, Section } from '../i18n';
+import { projects } from '../data/projects';
 import { getLabs, getPublishedPosts } from '../lib/content';
 import { cvHref } from '../lib/cv';
-import { labPath, postPath } from '../lib/paths';
+import { labPath, postPath, projectPath } from '../lib/paths';
 
 interface Props {
   lang: Lang;
@@ -13,6 +14,10 @@ const { lang, section } = Astro.props;
 
 /** Đường dẫn của từng mục theo ngôn ngữ. Bài blog chỉ có một bản nên dùng chung đường dẫn. */
 const targets: [string, Record<Lang, string>][] = [
+  ...projects.map((project): [string, Record<Lang, string>] => [
+    project.id,
+    { vi: projectPath(project.id, 'vi'), en: projectPath(project.id, 'en') },
+  ]),
   ...(await getLabs()).map((lab): [string, Record<Lang, string>] => [
     lab.id,
     { vi: labPath(lab.id, 'vi'), en: labPath(lab.id, 'en') },
